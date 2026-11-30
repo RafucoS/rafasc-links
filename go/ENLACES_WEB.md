@@ -93,3 +93,14 @@ Secciones: web-hero, web-materiales, web-trabajos, web-resenas, web-fiverr, web-
 | pinterest | fiverr | https://rafasc.dev/go/pinterest/fiverr/ |
 | pinterest | gig_props | https://rafasc.dev/go/pinterest/gig_props/ |
 | pinterest | gig_entornos | https://rafasc.dev/go/pinterest/gig_entornos/ |
+| web-elige | painted_edges | https://rafasc.dev/go/web-elige/painted_edges/ |
+| web-elige | see_through | https://rafasc.dev/go/web-elige/see_through/ |
+| web-elige | coverage | https://rafasc.dev/go/web-elige/coverage/ |
+| web-elige | toon_studio | https://rafasc.dev/go/web-elige/toon_studio/ |
+| web-elige | stylized_water | https://rafasc.dev/go/web-elige/stylized_water/ |
+| web-elige | rope_kit | https://rafasc.dev/go/web-elige/rope_kit/ |
+| web-elige | toon_lite | https://rafasc.dev/go/web-elige/toon_lite/ |
+| web-elige | tienda | https://rafasc.dev/go/web-elige/tienda/ |
+| web-elige | fiverr | https://rafasc.dev/go/web-elige/fiverr/ |
+| web-elige | gig_props | https://rafasc.dev/go/web-elige/gig_props/ |
+| web-elige | gig_entornos | https://rafasc.dev/go/web-elige/gig_entornos/ |
