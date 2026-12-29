@@ -7,81 +7,81 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;color-scheme:dark;background:#2b0f0c;color:#ffe8cc;font:17px/1.55 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
+:root{--m:clamp(18px,5vw,104px)}
+body{margin:0;color-scheme:dark;background:#2b0f0c;color:#ffe8cc;font:17px/1.5 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure,ul{margin:0;padding:0}ul{list-style:none}
-h1,h2{font-stretch:125%;font-weight:750;line-height:1;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(46px,9.4vw,150px)}h2{font-size:clamp(34px,5.4vw,82px)}.ch h2{font-size:min(8vw,132px);white-space:nowrap}
-h3{font-size:21px;font-weight:650;line-height:1.25}.ch h3{font-size:clamp(26px,3vw,46px);font-stretch:118%;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h1,h2,.od{font-stretch:125%;font-weight:750;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(46px,9.4vw,150px);line-height:1}h2,.od{font-size:clamp(31px,min(8.4svh,6.6vw),84px)}
+h3{font-size:19px;font-weight:650;line-height:1.25}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
-img,video{display:block;width:100%;height:100%;object-fit:cover}
+img,video,canvas{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.w{width:min(1480px,100% - 2*clamp(18px,4.4vw,72px));margin-inline:auto}
 
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:22px 0 26px;isolation:isolate}
-.hero>.bg{position:absolute;inset:0;z-index:-1}
-.hero>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2b0f0c 2%,#2b0f0cc9 30%,#2b0f0c00 66%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
-.top{display:flex;justify-content:flex-start;padding-right:170px;align-items:center;gap:8px 28px;flex-wrap:wrap}
-.top nav{display:flex;gap:clamp(16px,2.4vw,34px)}.top a,.top button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:550}
-.top a:hover{text-decoration:underline}
-#stop{position:fixed;z-index:9;top:18px;right:clamp(14px,4.4vw,72px);min-height:44px;display:inline-flex;align-items:center;background:#1d0907;color:#ffe8cc;border:1px solid #ffe8cc70;border-radius:4px;padding:0 16px 0 13px;gap:9px;font-weight:600}#stop::before{content:"";width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}#stop.sm{right:10px;width:44px;padding:0;gap:0;justify-content:center;font-size:0}#stop.off{background:#ffb545;color:#2b0f0c}#stop.off::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+/* opening */
+.open{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:22px var(--m) 26px;isolation:isolate;background:url(img/bosque_poster.webp) center/cover}
+.open::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#2b0f0c 2%,#2b0f0cc9 30%,#2b0f0c00 66%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
+.mo .open{position:absolute;inset:0;background:none}
+.top{padding-right:170px}.top nav{display:flex;gap:clamp(16px,2.4vw,34px)}.top a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:550}.top a:hover{text-decoration:underline}
+#stop{position:fixed;z-index:9;top:18px;right:clamp(14px,4.4vw,72px);min-height:44px;display:inline-flex;align-items:center;background:#1d0907;color:#ffe8cc;border:1px solid #ffe8cc70;border-radius:4px;padding:0 16px 0 13px;gap:9px;font-weight:600}#stop::before{content:"";width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}#stop.sm{right:10px;top:12px;width:44px;padding:0;gap:0;justify-content:center;font-size:0}#stop.off{background:#ffb545;color:#2b0f0c}#stop.off::before{clip-path:polygon(0 0,100% 50%,0 100%)}
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-top:18px}
 .intro strong{display:block;font-size:clamp(20px,2vw,29px);line-height:1.25;font-weight:600;margin-bottom:8px}
-.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#ffb545;color:#2b0f0c;font-weight:700;text-decoration:none;border-radius:4px}
-.go:hover{background:#ffd08a}
-.idx{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:34px}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#ffb545;color:#2b0f0c;font-weight:700;text-decoration:none;border-radius:4px}.go:hover{background:#ffd08a}
+.idx{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:clamp(18px,3.6svh,34px)}
 .idx a{text-decoration:none;font-weight:600;font-size:16px;line-height:1.3}
 .idx span{display:block;aspect-ratio:16/8;overflow:hidden;border-radius:4px;margin-bottom:8px}
-.idx img{transition:transform .5s}.idx a:hover img{transform:scale(1.06)}
+.mo .idx img{transition:transform .5s}.idx a:hover img{transform:scale(1.06)}
 
-.mo .hero{position:sticky;top:var(--ht,0px)}main,footer{position:relative;z-index:1}
-.ch{padding-bottom:clamp(56px,8vw,130px)}
-.full{height:min(56.25vw,100svh);min-height:300px;overflow:hidden;clip-path:inset(0 calc((1 - var(--k,1))*9vw) round calc((1 - var(--k,1))*26px))}.full>*,.full img{transform:scale(calc(1.16 - .16*var(--k,1)))}.full .z img{transform:none}
-.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px) 56px;padding:clamp(34px,5vw,84px) 0 clamp(28px,3.6vw,56px)}
-.say h2{grid-column:1/-1}.say p{max-width:60ch;font-size:clamp(17px,1.35vw,20px)}.say .big{font-size:clamp(20px,1.9vw,28px);line-height:1.35;max-width:46ch;font-weight:500}
+/* a scene: the stage stays put while the wheel moves what is on it */
+main,footer{overflow-x:clip}
+section,footer{position:relative;background:var(--bg);color:var(--ink)}
+.in{display:grid;justify-items:center;align-content:center;gap:16px;text-align:center;padding:84px var(--m)}
+.hd{position:relative;z-index:4;display:grid;gap:8px;justify-items:center;transform-origin:50% 0}
+.hd p,.cap{font-size:clamp(16px,1.25vw,21px);line-height:1.4;text-wrap:balance;max-width:74ch}
+.cap{min-height:1.4em}
+.card{--cw:min(100vw - 15px - 2*var(--m),(100svh - 80px - 21svh - var(--x,0px))*var(--r,1.7778));width:var(--cw);aspect-ratio:var(--r,1.7778);position:relative;border-radius:14px}
+.card>*,.toon>*{border-radius:inherit}
+.wipe,.toon,.seq,.glow{overflow:hidden}
+.z{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
+.seq>*,.toon>*{position:absolute;inset:0}
+.od,.edge{display:none}
+html:not(.mo) :is(.deck,.flow,.wipe,.rail){width:100%;aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;overflow:visible}
+html:not(.mo) :is(.deck,.flow,.wipe,.rail)>*{aspect-ratio:16/9;border-radius:10px}
+.seq{position:relative}html:not(.mo) .rail>.main{grid-column:1/-1}html:not(.mo) .rail>.wipe{aspect-ratio:auto}
+.mo .sc{height:calc(100svh*(1 + var(--len)))}
+.mo .st{position:sticky;top:0;height:100svh;overflow:clip}
+.mo .in{height:100svh;padding-block:0;will-change:transform}
+.mo :is(.deck,.flow,.wipe,.rail)>*{position:absolute;inset:0}
+.mo .rail>*{height:100%}
+.mo :is(.deck,.flow)>*,.mo .rail>.z{height:100%;box-shadow:0 24px 60px -18px #0009}
+.mo :is(.card,.hd,.deck>*,.flow>*,.rail>*){will-change:transform}
+.mo .seq>img{visibility:hidden}
+.mo .od{display:block;height:1.14em;line-height:1.14;overflow:hidden}.od b{display:block;height:1.14em;font-weight:inherit;white-space:nowrap}
+.mo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mo .edge{display:block;border-left:3px solid #fff;opacity:0;z-index:9;border-radius:0!important;pointer-events:none}
+.soft{-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000);--x:-54px}
+.mo .glow{-webkit-mask:radial-gradient(circle at 73% 60%,#000 calc(var(--l,100)*1%),#0000 calc(var(--l,100)*1% + 26%));mask:radial-gradient(circle at 73% 60%,#000 calc(var(--l,100)*1%),#0000 calc(var(--l,100)*1% + 26%))}
+#cemetery h2{color:#ffd54d}
+.rng{display:flex;align-items:center;gap:16px;font-weight:600;width:min(100%,460px)}.rng input{flex:1;height:32px;accent-color:currentColor;margin:0}
 
-.g{display:grid;gap:clamp(10px,1.2vw,18px);grid-template-columns:repeat(12,minmax(0,1fr))}
-.g>figure{grid-column:span 6}.g>.a{grid-column:1/-1}.g>.b{grid-column:span 4}.g>.c{grid-column:span 7}.g>.d{grid-column:span 5}
-figure .z{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.g .m{aspect-ratio:16/9;overflow:hidden;border-radius:4px;position:relative}
-.g .d .m{aspect-ratio:auto;height:100%}.g .d,.g .c{display:flex;flex-direction:column}.g .d .m{flex:1}
-figcaption{padding-top:9px;font-size:16px;line-height:1.4}
-#crimson{background:#2b0f0c;color:#ffe8cc}
-#house{background:#eda63f;color:#2a1408}
-#cemetery{background:#0a2527;color:#e3f0dc}#cemetery h2{color:#ffd54d}
-#castle{background:#bccb52;color:#10233a}
-#materials{background:#03458f;color:#fff}
-#strongbox{background:#2b3431;color:#f1dfbf}
+/* a new color rises as a hill and flattens */
+.hill{display:none}.mo .hill{display:block;position:absolute;left:-14%;right:-14%;bottom:calc(100% - 1px);height:17svh;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;pointer-events:none}
 
-/* scenes: scrolling drives them; with motion off, a slider does */
-.pin{position:relative}.art{position:relative;aspect-ratio:16/9;max-height:94svh;width:100%;overflow:hidden}
-.art>*{position:absolute;inset:0}.art canvas{width:100%;height:100%}
-.lab{inset:auto auto 26px clamp(18px,4.4vw,72px)!important;padding:9px 16px;background:#000b;color:#fff;font-weight:650;font-size:clamp(17px,1.5vw,22px);border-radius:4px;font-stretch:112%}
-.edge{left:var(--e,-9px)!important;right:auto!important;width:4px;margin-left:-2px;background:#fff}
-.cap{padding:clamp(34px,5vw,84px) 0 24px}.cap p{max-width:44ch;margin-top:14px;font-size:clamp(18px,1.5vw,22px)}
-.rng{display:flex;align-items:center;gap:16px;padding:14px 0 4px;font-weight:600}.rng input{flex:1;height:44px;accent-color:currentColor;margin:0}.mo .rng{display:none}
-.track{display:flex;gap:clamp(12px,1.6vw,26px);overflow-x:auto;scroll-snap-type:x proximity;padding-inline:clamp(18px,4.4vw,72px)}.track figure{flex:none;width:min(84vw,calc(66svh*16/9));scroll-snap-align:center}.track .m{aspect-ratio:16/9;overflow:hidden;border-radius:4px}
-.mo .sc{height:calc(var(--len)*76svh)}.mo .sc .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center}
-.mo .sc .art{aspect-ratio:5/4;max-height:70svh}.mo .sc .cap{padding:0 0 22px}
-.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px;align-items:end;padding:clamp(56px,7vw,120px) 0 clamp(20px,2.4vw,36px)}.mt p{max-width:56ch}
-.toon,.run{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px}.toon>*,.run>*{position:absolute;inset:0;width:100%;height:100%}.run{aspect-ratio:1440/660}
-.more{margin-top:clamp(28px,3vw,48px);font-size:clamp(18px,1.5vw,22px);max-width:70ch}
-@media(min-width:821px){
- .mo .sc{height:calc(var(--len)*100svh)}.mo .sc .pin{display:block;overflow:hidden}.mo .sc .art{position:absolute;inset:0;aspect-ratio:auto;max-height:none;height:100%}
- .mo #castle h2{font-size:min(6vw,116px)}.mo #castle .cap p{max-width:24vw}
- .mo .sc .cap{position:absolute;z-index:2;inset:clamp(34px,7svh,80px) 0 auto}
- .mo .sc.h .pin{display:flex}.mo .sc.h .track{overflow:visible;width:max-content;will-change:transform}
-}
+/* words that light up */
+.words{padding:17svh var(--m) 9svh;display:grid;gap:26px;justify-items:center;text-align:center}
+.mo .words{min-height:100svh;align-content:center;padding-block:0}
+.words p{font-size:clamp(27px,3.9vw,72px);line-height:1.16;font-weight:650;font-stretch:112%;letter-spacing:-.015em;max-width:23em;text-wrap:balance}
+.words small{font-size:17px}
 
-#cv{background:#fff;color:#2b0f0c;color-scheme:light;padding:clamp(56px,7vw,110px) 0}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px clamp(40px,6vw,110px);margin-top:clamp(28px,4vw,56px)}
-.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding-bottom:34px}
-.job time{font-weight:650;color:#a8321c}.job p{max-width:62ch;margin-top:6px}
-.side li{padding-bottom:22px}.side h3{font-size:17px;color:#a8321c}
-blockquote{margin:8px 0 0;font-size:clamp(21px,2vw,28px);line-height:1.3;font-weight:550;font-stretch:112%}blockquote+p{margin-top:6px}
-#contact{background:#b32c19;color:#fff;padding:clamp(56px,8vw,120px) 0 40px}
-#contact .mail{display:inline-block;margin:22px 0 30px;font-size:clamp(17px,3.1vw,46px);font-weight:650;overflow-wrap:anywhere}
+#cv{color-scheme:light;padding:15svh var(--m) 15svh}#cv h2{margin-bottom:32px}
+.cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px clamp(40px,5vw,96px);font-size:17px}
+.job{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 24px;padding-bottom:26px}
+.job time,.side h3{font-weight:650;color:#a8321c}.job p{max-width:74ch;margin-top:4px}
+.side li{padding-bottom:18px}.side h3{font-size:16px}
+blockquote{margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:550;font-stretch:112%}
+#contact{min-height:100svh;display:grid;gap:22px;align-content:center;padding:0 var(--m)}
+#contact h2{font-size:clamp(38px,7.4vw,128px);line-height:1;transform-origin:0 50%}
+#contact .mail{font-size:clamp(17px,3.1vw,46px);font-weight:650;overflow-wrap:anywhere}
 #contact ul{display:flex;flex-wrap:wrap;gap:6px 30px}#contact li a{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
 
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0504f7;color:#fff}
@@ -90,16 +90,15 @@ dialog img{object-fit:contain;padding:14px 14px 0}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px 14px}
 dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;border-radius:4px;font-weight:600}dialog span{display:flex;gap:8px;flex:none}
 
-@media(max-width:820px){
+@media(max-width:860px){
  .top{padding-right:56px}#stop{right:10px;width:44px;padding:0;gap:0;justify-content:center;font-size:0}
- .mo .sc.h{height:auto}.mo .sc.h .pin{position:static;height:auto}.mo .sc[data-f=wipe] .art{aspect-ratio:4/5}
- .intro,.say,.cols,.mt{grid-template-columns:minmax(0,1fr)}
+ .intro,.cols{grid-template-columns:minmax(0,1fr)}
  .idx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none}.idx a{flex:0 0 44%;scroll-snap-align:start}
- .g>figure,.g>.b,.g>.c,.g>.d{grid-column:1/-1}.g .d .m{aspect-ratio:16/9;height:auto}
  .job{grid-template-columns:minmax(0,1fr)}
- .hero>.bg::after{background:linear-gradient(0deg,#2b0f0c 8%,#2b0f0cd9 46%,#2b0f0c00 80%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
+ .card{--cw:calc(100vw - 28px)}.in{padding-inline:14px}
+ .cap{min-height:2.8em}
+ .open::before{background:linear-gradient(0deg,#2b0f0c 8%,#2b0f0cd9 46%,#2b0f0c00 80%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
 }
-html:not(.mo){scroll-behavior:auto}html:not(.mo) .idx img{transition:none}
 .mo h1{animation:w 1.5s cubic-bezier(.16,.8,.24,1) both}@keyframes w{from{font-stretch:75%}}
 </style><link rel="canonical" href="https://rafasc.dev/portfolio/">
 <meta property="og:type" content="profile">
@@ -114,10 +113,10 @@ html:not(.mo){scroll-behavior:auto}html:not(.mo) .idx img{transition:none}
 </head><body>
 
 <button id="stop" type="button">Pause motion</button>
-<header class="hero">
- <div class="bg"><video id="hv" muted loop playsinline poster="img/bosque_poster.webp" aria-label="Walking through the autumn forest of Crimson Tale"></video></div>
- <div class="w top"><nav aria-label="Page"><a href="#crimson">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav></div>
- <div class="w">
+<main>
+<section class="sc" id="crimson" data-k="hero" data-a="2.05" style="--len:2.25;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><header class="open">
+ <div class="top"><nav aria-label="Page"><a href="#crimson">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav></div>
+ <div>
   <h1>Rafa Sanchis</h1>
   <div class="intro">
    <p><strong>3D environment and prop artist, in games since 2019.</strong>I take worlds from grey box to final light in Unreal Engine 5: modelling, texturing, shaders and optimization. Co-founder of Thruster Games, makers of Crimson Tale.</p>
@@ -125,98 +124,78 @@ html:not(.mo){scroll-behavior:auto}html:not(.mo) .idx img{transition:none}
   </div>
   <nav class="idx" aria-label="Projects" id="idx"></nav>
  </div>
-</header>
-
-<main>
-<section class="ch" id="crimson">
- <div class="w say"><h2>Crimson Tale</h2>
-  <p class="big">First-person puzzle adventure from the studio I co-founded. Published by JanduSoft and coming to <a href="https://store.steampowered.com/app/3485290/">Steam in 2027</a>.</p>
-  <p>I work on its environments: blockout, modelling, texturing, shaders, lighting and performance budgets.</p></div>
- <div class="w g">
-  <figure class="a"><div class="m"><img data-z src="img/iglesia1.webp" alt="Ruined church hall with banners, candles and warm light"></div><figcaption>Vampire church. Architecture, banners and candlelight built to feel lived-in.</figcaption></figure>
-  <figure class="c"><div class="m"><video data-v="vid/cripta.mp4" muted loop playsinline preload="none" poster="img/cripta_poster.webp" aria-label="Camera moving through the catacombs towards a stone cross"></video></div><figcaption>The catacombs, captured in engine.</figcaption></figure>
-  <figure class="d"><div class="m"><img data-z loading="lazy" src="img/iglesia7.webp" alt="Church exterior seen through an arch and autumn trees"></div><figcaption>Church exterior.</figcaption></figure>
+</header><div class="in">
+ <div class="hd"><h2>Crimson Tale</h2><p>Environment art for the first-person adventure we are making at Thruster Games. Published by JanduSoft and coming to <a href="https://store.steampowered.com/app/3485290/">Steam in 2027</a>.</p></div>
+ <div class="deck card"><figure id="hv0" data-c="My part: blockout, modelling, texturing, shaders, lighting and performance."><video id="hv" data-v="vid/bosque.mp4" data-s="vid/bosque_s.mp4" muted loop playsinline preload="none" poster="img/bosque_poster.webp" aria-label="Walking through the autumn forest of Crimson Tale"></video></figure><button type="button" class="z" aria-label="Enlarge: Ruined church hall with banners, candles and warm light" data-c="Set dressing: a vampire church that feels lived-in."><img decoding="async" src="img/iglesia1.webp" loading="lazy" alt="Ruined church hall with banners, candles and warm light"></button><figure data-c="Lighting: dark catacombs that stay readable, captured in engine."><video data-v="vid/cripta.mp4" poster="img/cripta_poster.webp" muted loop playsinline preload="none" aria-label="Camera moving through the catacombs towards a stone cross" data-c="Camera moving through the catacombs towards a stone cross"></video></figure><button type="button" class="z" aria-label="Enlarge: Church exterior seen through an arch and autumn trees" data-c="Composition: the arch frames the way to the church."><img decoding="async" src="img/iglesia7.webp" loading="lazy" alt="Church exterior seen through an arch and autumn trees"></button></div>
+ <div class="cap"></div>
+</div></div></section>
+<section class="sc" id="forest" data-k="wipe" data-a="0.94" style="--len:1.14;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><div class="in">
+ <div class="hd"><h2 class="sr">From wireframe to final light</h2><div class="od" aria-hidden="true"><div><b>Wireframe</b><b>Clay render</b><b>Final light</b></div></div></div>
+ <div class="wipe card" style="--x:12px"><img decoding="async" src="img/wire.webp" loading="lazy" alt="Forest path as wireframe"><img decoding="async" src="img/clay.webp" loading="lazy" alt="The same path as a clay render"><img decoding="async" src="img/final.webp" loading="lazy" alt="The same path, final render"><i class="edge"></i></div>
+ <div class="cap">Shape first, then color and light. Team project, with Aidan Yélamos Berbel and Pol Rovira. The scenes combine my own models with licensed assets.</div>
+</div></div></section>
+<section class="sc" id="castle" data-k="seq" data-a="0.94" style="--len:2.55;--bg:#bccb52;--ink:#10233a"><i class="hill"></i><div class="st"><div class="in">
+ <div class="hd"><h2>Modular kits</h2><p>Walls, arches, pillars and stairs that snap together, so a few pieces grow into a whole place. Here, a castle ruin in Unreal Engine 5.</p></div>
+ <div class="rail card">
+  <div class="seq main" data-seq="castillo_c" style="background:url(img/castillo_0.webp) center/cover"><img decoding="async" src="img/castillo_fin.webp" loading="lazy" alt="Castle ruins built from modular pieces on a meadow"><canvas aria-hidden="true"></canvas></div>
+  <button type="button" class="z" aria-label="Enlarge: The finished ruin with ivy, stairs and a fire bowl" data-c="Set dressing: loose stones and plants tell you how old it is."><img decoding="async" src="img/ruina1.webp" loading="lazy" alt="The finished ruin with ivy, stairs and a fire bowl"></button>
+  <button type="button" class="z" aria-label="Enlarge: The ruin from the side, with its open arch" data-c="The same pieces, turned and stacked, make every wall."><img decoding="async" src="img/ruina2.webp" loading="lazy" alt="The ruin from the side, with its open arch"></button>
+  <button type="button" class="z" aria-label="Enlarge: Close view of carved stone blocks and ivy" data-c="Chunky bevels and big shapes that read from far away."><img decoding="async" src="img/cas_det.webp" loading="lazy" alt="Close view of carved stone blocks and ivy"></button>
  </div>
- <div class="sc" data-f="wipe" data-n="Wireframe|Clay render|Final render" style="--len:2.3;margin-block:clamp(40px,6vw,90px)"><div class="pin">
-  <div class="art"><img src="img/final.webp" loading="lazy" alt="Forest path, final render"><img src="img/clay.webp" loading="lazy" alt="The same path as a clay render"><img src="img/wire.webp" loading="lazy" alt="The same path as wireframe"><i class="edge"></i><b class="lab">Wireframe</b></div>
-  <label class="w rng">Wireframe to final<input type="range" min="0" max="100" value="100"></label></div></div>
- <div class="w g">
-  <figure><div class="m"><img data-z loading="lazy" src="img/bosque4.webp" alt="Windmill between autumn trees"></div></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/cripta6.webp" alt="Catacomb altar lit by green flame"></div></figure>
-  <p class="a" style="font-size:16px">Team project, with Aidan Yélamos Berbel and Pol Rovira. The scenes combine my own models with licensed assets.</p>
+ <div class="cap">Ivy, rubble and firelight go in last and hide the grid.</div>
+</div></div></section>
+<section class="sc" id="house" data-k="flow" data-a="1.41" style="--len:1.61;--bg:#eda63f;--ink:#2a1408"><i class="hill"></i><div class="st"><div class="in">
+ <div class="hd"><h2>Stylized worlds</h2><p>Architecture, plants, water and evening light that belong to the same place. Here, a house by the river.</p></div>
+ <div class="flow card"><button type="button" class="z" aria-label="Enlarge: Timber-frame house by a river at sunset" data-c="Built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit."><img decoding="async" src="img/casa1.webp" loading="lazy" alt="Timber-frame house by a river at sunset"></button><button type="button" class="z" aria-label="Enlarge: The house from the water, with a rowing boat" data-c="Shape language: thick beams, soft corners, a roof that leans out."><img decoding="async" src="img/casa2.webp" loading="lazy" alt="The house from the water, with a rowing boat"></button><button type="button" class="z" aria-label="Enlarge: The house behind the rocks and the river" data-c="Water, rocks and grass share one palette."><img decoding="async" src="img/casa3.webp" loading="lazy" alt="The house behind the rocks and the river"></button><button type="button" class="z" aria-label="Enlarge: The house framed by dark leaves" data-c="Composition: dark leaves in front push the house back."><img decoding="async" src="img/casa4.webp" loading="lazy" alt="The house framed by dark leaves"></button></div>
+ <div class="cap">Built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit.</div>
+</div></div></section>
+<section class="sc" id="cemetery" data-k="glow" data-a="0.47" style="--len:2.08;--bg:#071b1d;--ink:#e3f0dc"><i class="hill"></i><div class="st"><div class="in">
+ <div class="hd"><h2>Light and mood</h2><p>Warm lanterns against a cold night show you where to go. Here, a small modular cemetery.</p></div>
+ <div class="rail card">
+  <div class="glow main"><button type="button" class="z" aria-label="Enlarge: Stylized cemetery gate with glowing lanterns" data-c="Stylized cemetery gate with glowing lanterns"><img decoding="async" src="img/cem3.webp" loading="lazy" alt="Stylized cemetery gate with glowing lanterns"></button></div>
+  <button type="button" class="z" aria-label="Enlarge: The cemetery from above, lanterns lit" data-c="From above, the lanterns draw the path."><img decoding="async" src="img/cem2.webp" loading="lazy" alt="The cemetery from above, lanterns lit"></button>
+  <button type="button" class="z" aria-label="Enlarge: Graves and lanterns behind the wall" data-c="Green mist and warm light keep the shadows full of color."><img decoding="async" src="img/cem5.webp" loading="lazy" alt="Graves and lanterns behind the wall"></button>
+  <button type="button" class="z" aria-label="Enlarge: Cemetery wireframe" data-c="The same set as wireframe."><img decoding="async" src="img/cem_wire.webp" loading="lazy" alt="Cemetery wireframe"></button>
  </div>
-</section>
-
-<section class="ch" id="castle">
- <div class="sc" data-f="castle" style="--len:3"><div class="pin">
-  <div class="cap"><div class="w"><h2>Castle <br>ruins</h2><p>A modular stone kit for Unreal Engine 5. Walls, arches, pillars and stairs snap together, then the scene gets dressed.</p></div></div>
-  <div class="art"><img src="seq/castillo/083.webp" loading="lazy" alt=""><canvas data-seq="castillo" data-c="84" data-shift=".14" role="img" aria-label="Castle ruins assembling piece by piece on a meadow"></canvas><img class="rev" src="img/cas_a10.webp" loading="lazy" alt="The finished ruin with ivy, stairs and a fire bowl"></div>
-  <label class="w rng">Build it<input type="range" min="0" max="100" value="100"></label></div></div>
- <div class="w say"><p class="big">Hand-painted look, chunky bevels and big readable shapes. Ivy, rubble and firelight tell the rest.</p></div>
- <div class="w g">
-  <figure class="a"><div class="m"><img data-z loading="lazy" src="img/cas_a2.webp" alt="Stone stairs, fire bowl and ivy seen from the side"></div></figure>
-  <figure class="a"><div class="m"><img data-z loading="lazy" src="img/cas_det.webp" alt="Close view of carved stone blocks and ivy"></div></figure>
+ <div class="cap">Modelled and textured in 2021, shown here with a 2026 light edit.</div>
+</div></div></section>
+<section class="words" id="materials" style="--bg:#03458f;--ink:#ffffff"><i class="hill"></i><p>I build procedural materials in Unreal Engine. Water, snow, moss and drawn looks that any artist can change with a few sliders.</p>
+ <small>In the next three scenes only the material changes. They come from <a href="https://www.fab.com/sellers/RafaSC">my work on Fab</a>.</small></section>
+<section class="sc" id="water" data-k="wipe" data-a="0.94" style="--len:2.55;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+ <div class="hd"><h2 class="sr">Procedural water</h2><div class="od" aria-hidden="true"><div><b>Ocean water</b><b>Tropical water</b><b>Swamp water</b><b>Stylized water</b></div></div><p>No textures. Foam, depth and waves all come from math inside <a href="https://www.fab.com/listings/63a444e4-623b-4088-9ccf-319bbf898bff">one material</a>.</p></div>
+ <div class="rail card" style="--x:-28px">
+  <div class="wipe main"><img decoding="async" src="img/agua1.webp" loading="lazy" alt="The bay with deep ocean water"><img decoding="async" src="img/agua2.webp" loading="lazy" alt="The bay with tropical water"><img decoding="async" src="img/agua3.webp" loading="lazy" alt="The bay with swamp water and algae"><i class="edge"></i></div>
+  <figure data-c="River and waterfall are drawn with a spline, and the flow follows it."><video data-v="vid/agua.mp4" data-s="vid/agua_s.mp4" poster="img/agua_poster.webp" muted loop playsinline preload="none" aria-label="Camera circling a stylized island with a waterfall" data-c="Camera circling a stylized island with a waterfall"></video></figure>
+  <button type="button" class="z" aria-label="Enlarge: The island in full sun, waves breaking on the shore" data-c="Foam appears where the water meets land, rocks and floating props."><img decoding="async" src="img/agua_sol.webp" loading="lazy" alt="The island in full sun, waves breaking on the shore"></button>
+  <button type="button" class="z" aria-label="Enlarge: Waterfall turning into a river" data-c="The waterfall makes its own foam and mist where it lands."><img decoding="async" src="img/agua_cas.webp" loading="lazy" alt="Waterfall turning into a river"></button>
  </div>
-</section>
-
-<section class="ch" id="house">
- <div class="full"><img data-z loading="lazy" src="img/casa1.webp" alt="Timber-frame house by a river at sunset"></div>
- <div class="w say"><h2>Riverside house</h2>
-  <p class="big">A timber-frame house, its garden and the river beside it. Stylized environment built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit.</p></div>
- <div class="w g">
-  <figure class="b"><div class="m"><img data-z loading="lazy" src="img/casa2.webp" alt="The house from the water, with a rowing boat"></div></figure>
-  <figure class="b"><div class="m"><img data-z loading="lazy" src="img/casa3.webp" alt="The house behind the rocks and the river"></div></figure>
-  <figure class="b"><div class="m"><img data-z loading="lazy" src="img/casa4.webp" alt="The house framed by dark leaves"></div></figure>
+ <div class="cap">Each look is a set of parameters on the same material.</div>
+</div></div></section>
+<section class="sc" id="snow" data-k="seq" data-a="0.75" style="--len:0.95;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+ <div class="hd"><h2>Procedural snow</h2><p>One value brings the winter in. The <a href="https://www.fab.com/listings/41c125fa-9e66-40ae-95fc-5ef9eb07ed5e">same material</a> also lays down moss, leaves, sand or frost.</p></div>
+ <div class="seq card" data-seq="nieve_b" style="--r:2.18;--x:16px;background:url(img/nieve_0.webp) center/cover"><img decoding="async" src="img/nieve_1.webp" loading="lazy" alt="Log cabin and trees covered in snow"><canvas aria-hidden="true"></canvas></div>
+ <div class="cap"><label class="rng">Snow<input type="range" min="0" max="100" step=".5" value="100"></label></div>
+</div></div></section>
+<section class="sc" id="toon" data-k="toon" data-a="0.47" style="--len:0.67;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+ <div class="hd"><h2>Toon shaders</h2><p>One scene, five <a href="https://www.fab.com/listings/d50c5d0e-699f-4dd6-9651-b4a6095d400a">drawn looks</a>, from soft anime to pencil sketch.</p></div>
+ <div class="toon card" role="img" aria-label="One garden house split into five drawn looks"><img decoding="async" src="img/toon0.webp" loading="lazy" alt=""><img decoding="async" src="img/toon1.webp" loading="lazy" alt=""><img decoding="async" src="img/toon2.webp" loading="lazy" alt=""><img decoding="async" src="img/toon3.webp" loading="lazy" alt=""><img decoding="async" src="img/toon4.webp" loading="lazy" alt=""></div>
+ <div class="cap">Other shader and tool work: <a href="https://www.fab.com/listings/322a5b7b-a98c-4b62-aa6f-77559603a79a">rope and chain physics</a>, <a href="https://www.fab.com/listings/c9c511d3-41e8-4d6a-b75b-523cd5ad6b21">see-through walls</a> and <a href="https://www.fab.com/listings/13e6d96a-1636-4459-91ac-5047d5530d20">painted edges</a>.</div>
+</div></div></section>
+<section class="sc" id="strongbox" data-k="seq" data-a="0.75" style="--len:2.83;--bg:#2b3431;--ink:#f1dfbf"><i class="hill"></i><div class="st"><div class="in">
+ <div class="hd"><h2>Game-ready props</h2><p>High poly detail baked down to a light low poly, then textured. Here, a Victorian strongbox.</p></div>
+ <div class="rail card">
+  <div class="seq main soft" data-seq="caja_b" style="background:url(img/caja_0.webp) center/cover"><img decoding="async" src="img/caja_1.webp" loading="lazy" alt="Victorian strongbox with its door open"><canvas aria-hidden="true"></canvas></div>
+  <button type="button" class="z" aria-label="Enlarge: High poly, low poly and textured strongbox side by side" data-c="High poly, low poly and final."><img decoding="async" src="img/caja3.webp" loading="lazy" alt="High poly, low poly and textured strongbox side by side"></button>
+  <button type="button" class="z" aria-label="Enlarge: Strongbox with its texture maps" data-c="The texture maps behind the final look."><img decoding="async" src="img/caja_mapas.webp" loading="lazy" alt="Strongbox with its texture maps"></button>
+  <button type="button" class="z" aria-label="Enlarge: Victorian chairs, bench and candlesticks" data-c="A furniture set: wood, leather, brass and wax."><img decoding="async" src="img/victoriano.webp" loading="lazy" alt="Victorian chairs, bench and candlesticks"></button>
+  <button type="button" class="z" aria-label="Enlarge: Set of metal props: gate, stove, candlesticks" data-c="Metal props, each with its own wear."><img decoding="async" src="img/metal.webp" loading="lazy" alt="Set of metal props: gate, stove, candlesticks"></button>
  </div>
-</section>
-
-<section class="ch" id="cemetery">
- <div class="full"><img data-z loading="lazy" src="img/cem3.webp" alt="Stylized cemetery gate with glowing lanterns"></div>
- <div class="w say"><h2>Cemetery</h2>
-  <p class="big">Stylized modular set: walls, gates, graves and lanterns. Modelled and textured in 2021, shown here with a 2026 light edit.</p></div>
- <div class="sc h" data-f="side" style="--len:2.6"><div class="pin"><div class="track" tabindex="0" role="group" aria-label="Cemetery images">
-  <figure><div class="m"><img data-z loading="lazy" src="img/cem2.webp" alt="The cemetery from above, lanterns lit"></div></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/cem5.webp" alt="Graves and lanterns behind the wall"></div></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/cem4.webp" alt="Stone tomb in the foreground, lanterns behind"></div></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/cem_wire.webp" alt="Cemetery wireframe"></div></figure>
- </div></div></div>
-</section>
-
-<section class="ch" id="materials">
- <div class="full"><video data-v="vid/agua.mp4" data-s="vid/agua_s.mp4" muted loop playsinline preload="none" poster="img/agua_poster.webp" aria-label="Camera circling a stylized island with a waterfall"></video></div>
- <div class="w say"><h2>Fab materials</h2>
-  <p class="big">I also design Unreal Engine 5 materials and sell them on Fab as <a href="https://www.fab.com/sellers/RafaSC">RafaSC</a>. Artists drop them into their own games and tune them with sliders.</p>
-  <p>The scenes are demo sets. What you see changing is the material.</p></div>
- <div class="sc" data-f="wipe" data-n="Ocean|Tropical|Swamp|Dirty" style="--len:2.8"><div class="pin">
-  <div class="art"><img src="img/agua4.webp" loading="lazy" alt="The bay with muddy water"><img src="img/agua3.webp" loading="lazy" alt="The bay with swamp water and algae"><img src="img/agua2.webp" loading="lazy" alt="The bay with tropical water"><img src="img/agua1.webp" loading="lazy" alt="The bay with deep ocean water"><i class="edge"></i><b class="lab">Ocean</b></div>
-  <label class="w rng">Change the water<input type="range" min="0" max="100" value="0"></label></div></div>
- <div class="w">
-  <div class="mt"><h3>Stylized Water Material</h3><p>One material, very different waters: waves, foam, shoreline, caustics and rivers. <a href="https://www.fab.com/listings/63a444e4-623b-4088-9ccf-319bbf898bff">See it on Fab</a></p></div>
-  <div class="g"><figure><div class="m"><img data-z loading="lazy" src="img/agua_sol.webp" alt="The island in full sun, waves breaking on the shore"></div></figure><figure><div class="m"><img data-z loading="lazy" src="img/agua_cas.webp" alt="Waterfall turning into a river"></div></figure></div>
-  <div class="mt"><h3>Snow &amp; Moss Coverage</h3><p>Painted snow, moss, leaves, sand or frost over any material. One value brings the winter in. <a href="https://www.fab.com/listings/41c125fa-9e66-40ae-95fc-5ef9eb07ed5e">See it on Fab</a></p></div>
-  <div class="run" data-f="run"><img src="seq/nieve/046.webp" loading="lazy" alt=""><canvas data-seq="nieve" data-c="47" role="img" aria-label="Snow slowly covering a log cabin and its trees"></canvas></div>
-  <div class="mt"><h3>Custom Toon Shaders Studio</h3><p>The same scene in different drawn looks, from soft anime to pencil sketch. <a href="https://www.fab.com/listings/d50c5d0e-699f-4dd6-9651-b4a6095d400a">See it on Fab</a></p></div>
-  <div class="toon" data-f="toon" role="img" aria-label="One garden house split into five drawn looks"><img src="img/toon0.webp" loading="lazy" alt=""><img src="img/toon1.webp" loading="lazy" alt=""><img src="img/toon2.webp" loading="lazy" alt=""><img src="img/toon3.webp" loading="lazy" alt=""><img src="img/toon4.webp" loading="lazy" alt=""></div>
-  <p class="more">Also on Fab: <a href="https://www.fab.com/listings/322a5b7b-a98c-4b62-aa6f-77559603a79a">Rope &amp; Chain Physics Kit</a>, <a href="https://www.fab.com/listings/c9c511d3-41e8-4d6a-b75b-523cd5ad6b21">See-Through Occlusion</a> and <a href="https://www.fab.com/listings/13e6d96a-1636-4459-91ac-5047d5530d20">Painted Edges</a>.</p>
- </div>
-</section>
-
-<section class="ch" id="strongbox">
- <div class="w say"><h2>Strongbox</h2>
-  <p class="big">Victorian hero prop with an opening door. High poly detail baked down to a game-ready low poly, then textured.</p></div>
- <div class="w g">
-  <div class="a run" style="aspect-ratio:16/9;grid-column:1/-1" data-f="run"><img src="img/caja_poster.webp" loading="lazy" alt=""><canvas data-seq="caja" data-c="45" role="img" aria-label="The strongbox turning and its door opening"></canvas></div>
-  <figure><div class="m"><img data-z loading="lazy" src="img/caja3.webp" alt="High poly, low poly and textured strongbox side by side"></div><figcaption>High poly, low poly and final.</figcaption></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/caja_mapas.webp" alt="Strongbox with its texture maps"></div><figcaption>Texture maps.</figcaption></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/victoriano.webp" alt="Victorian chairs, bench and candlesticks"></div><figcaption>Victorian furniture set.</figcaption></figure>
-  <figure><div class="m"><img data-z loading="lazy" src="img/metal.webp" alt="Set of metal props: gate, stove, candlesticks"></div><figcaption>Metal props.</figcaption></figure>
- </div>
-</section>
-
-<section id="cv"><div class="w"><h2>Experience</h2>
+ <div class="cap">Inside and outside are both finished, so the door can open.</div>
+</div></div></section>
+<section id="cv" style="--bg:#ffffff;--ink:#2b0f0c"><i class="hill"></i><h2>Experience</h2>
  <div class="cols"><div>
   <div class="job"><time>2021 to now</time><div><h3>Co-founder, environment and technical artist, Thruster Games</h3><p>Environment art for Crimson Tale in Unreal Engine 5, from blockout to final lighting. Polycount budgets, texture atlases, LODs and material instances. Art direction and production planning with the team. Barcelona.</p></div></div>
-  <div class="job"><time>2023 to now</time><div><h3>Freelance 3D artist, RafaSC</h3><p>Stylized environments and props for game clients, and Unreal Engine materials sold on Fab.</p><blockquote>“Very skilled and receptive to feedback.”</blockquote><p>Client review on Fiverr, 2023</p></div></div>
+  <div class="job"><time>2023 to now</time><div><h3>Freelance 3D artist, RafaSC</h3><p>Stylized environments, interiors and props for clients in Europe and the Americas, from first moodboard to finished Unreal Engine scene. Author of procedural Unreal Engine materials, published on Fab.</p><blockquote>“Goes above and beyond to meet the client’s expectations.”</blockquote><p>5.0 stars on Fiverr, with repeat clients</p></div></div>
   <div class="job"><time>2021</time><div><h3>3D artist, Hospital Parc Taulí</h3><p>Environments and characters for an emergency-room simulator used to train healthcare staff. Sabadell.</p></div></div>
   <div class="job"><time>2019 to 2021</time><div><h3>3D Animation, Games and Interactive Environments, ENTI-UB</h3><p>Environment and shader artist on Blood Reminds, a horror puzzle game awarded Best Final Project of 2021.</p></div></div>
  </div>
@@ -227,80 +206,130 @@ html:not(.mo){scroll-behavior:auto}html:not(.mo) .idx img{transition:none}
   <li><h3>Recognition</h3>Top 20 finalist, GTR 2022<br>GameBCN and LevelUp incubators<br>Best Final Project, ENTI-UB 2021</li>
   <li><h3>Languages</h3>Spanish and Catalan (native), French (advanced), English (intermediate)</li>
  </ul></div>
-</div></section>
+</section>
 </main>
 
-<footer id="contact"><div class="w"><h2>Need a world built?</h2>
+<footer id="contact" style="--bg:#b32c19;--ink:#ffffff"><i class="hill"></i><h2>Let’s make a game</h2>
  <a class="mail" href="mailto:rafa.sanchis.cortes014@gmail.com">rafa.sanchis.cortes014@gmail.com</a>
- <ul><li><a href="https://www.artstation.com/rafa_sc">ArtStation</a></li><li><a href="https://www.fab.com/sellers/RafaSC">Materials on Fab</a></li><li><a href="https://store.steampowered.com/app/3485290/">Crimson Tale on Steam</a></li></ul>
- <p>Barcelona, Spain. Working remotely, Central European Time.</p></div></footer>
+ <ul><li><a href="https://www.artstation.com/rafa_sc">ArtStation</a></li><li><a href="https://www.fab.com/sellers/RafaSC">Fab</a></li><li><a href="https://store.steampowered.com/app/3485290/">Crimson Tale on Steam</a></li></ul>
+ <p>Barcelona, Spain. Working remotely, Central European Time.</p></footer>
 
 <dialog id="box" aria-label="Image viewer"><img alt=""><div><p></p><span><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></span></div></dialog>
 
 <script>
 {
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
- const H=document.documentElement,small=innerWidth<821;let mo=!matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#motion';
- $('#idx').innerHTML=[['crimson','iglesia1','Crimson Tale'],['castle','cas_a10','Castle ruins'],['house','casa1','Riverside house'],['cemetery','cem3','Cemetery'],['materials','agua1','Fab materials'],['strongbox','caja_poster','Strongbox']]
+ const H=document.documentElement,B=document.body,small=innerWidth<861,stop=$('#stop'),box=$('#box');
+ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(x,a,b)=>cl((x-a)/(b-a)),ss=x=>x*x*(3-2*x),es=(x,a,b)=>ss(seg(x,a,b)),mix=(a,b,t)=>a+(b-a)*t;
+ const tf=(e,s)=>{e.style.transform=s},op=(e,o)=>{e.style.opacity=o};
+ const mem=v=>{try{return v===undefined?localStorage.motion:localStorage.motion=v}catch{}};if(location.hash==='#motion')mem('1');
+ let mo=mem()?mem()==='1':location.hash==='#motion'||!matchMedia('(prefers-reduced-motion:reduce)').matches,V=0,W=0;
+
+ $('#idx').innerHTML=[['crimson','iglesia1','Crimson Tale'],['castle','ruina1','Modular kits'],['house','casa1','Stylized worlds'],['cemetery','cem3','Light and mood'],['materials','agua1','Procedural materials'],['strongbox','caja_poster','Game-ready props']]
   .map(([id,im,t])=>`<a href="#${id}"><span><img src="img/s_${im}.webp" alt=""></span>${t}</a>`).join('');
 
- // clips play only while they are on screen and motion is on
- const hv=$('#hv'),stop=$('#stop'),vis=new Set;hv.src=small?'vid/bosque_s.mp4':'vid/bosque.mp4';
- const run=v=>{if(vis.has(v)&&mo){if(!v.src)v.src=small&&v.dataset.s||v.dataset.v;v.play().catch(()=>{})}else v.pause()};
- const see=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);run(e.target)}),{threshold:.1});
- $$('video').forEach(v=>see.observe(v));
-
- // frame sequences drawn on a canvas
- const seqs=new Map;$$('canvas').forEach(cv=>{
-  const n=+cv.dataset.c,im=[],x=cv.getContext('2d');let on=0,last=-1,want=0;
-  const draw=p=>{want=p;const i=Math.round(p*(n-1));let b=-1;for(let d=0;d<n&&b<0;d++)b=im[i-d]?i-d:im[i+d]?i+d:-1;
-   if(b<0||b===last)return;last=b;const W=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,1600/W),w=Math.round(W*k),t=Math.round(h*k);
-   if(cv.width!==w||cv.height!==t){cv.width=w;cv.height=t}
-   const m=im[b],s=Math.max(w/m.width,t/m.height),mw=m.width*s,mh=m.height*s,X=(w-mw)/2+(mo&&!small?w*(cv.dataset.shift||0):0);
-   if(X>0)x.drawImage(m,0,0,1,m.height,0,(t-mh)/2,X+1,mh);x.drawImage(m,X,(t-mh)/2,mw,mh)};
-  const load=()=>{if(on)return;on=1;const o=new Set;for(const s of small?[8,4,2]:[8,4,2,1])for(let i=0;i<n;i+=s)o.add(i);const q=[...o];
-   const next=()=>{if(!q.length)return;const i=q.shift(),m=new Image;m.src=`seq/${cv.dataset.seq}/${String(i).padStart(3,'0')}.webp`;m.decode().then(()=>{im[i]=m;last=-1;draw(want)},()=>{}).then(next)};for(let j=0;j<6;j++)next()};
-  seqs.set(cv,{draw,load,reset(){last=-1;draw(want)}})});
-
- const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sg=(p,a,b)=>C((p-a)/(b-a)),es=t=>t*t*(3-2*t);
- const F={
-  castle(el){const cv=seqs.get($('canvas',el)),r=$('.rev',el),cap=$('.cap',el);return p=>{cv.draw(sg(p,.04,.68));const k=es(sg(p,.74,.95));r.style.transform=`translateY(${(1-k)*88}%) scale(${.52+.48*k})`;r.style.borderRadius=(1-k)*30+'px';r.style.visibility=k?'':'hidden';
-   const o=mo&&!small?1-sg(p,.62,.74):1;cap.style.opacity=o;cap.style.transform=`translateY(${(o-1)*60}px)`;cap.style.visibility=o?'':'hidden'}},
-  wipe(el){const im=$$('.art img',el),n=el.dataset.n.split('|'),m=n.length-1,l=$('.lab',el),e=$('.edge',el);return p=>{const t=sg(p,.06,.94)*m,i=Math.min(m-1,Math.floor(t)),f=es(sg(t-i,.12,.88));
-   im.forEach((g,j)=>{const q=m-j;if(q<m)g.style.clipPath=`inset(0 0 0 ${q<i?100:q===i?f*100:0}%)`});e.style.setProperty('--e',f>0&&f<1?f*100+'%':'-9px');l.textContent=n[f>.5?i+1:i]}},
-  side(el){const t=$('.track',el);return p=>{t.style.transform=mo&&!small?`translateX(${-p*(t.scrollWidth-innerWidth)}px)`:''}},
-  run(el){const cv=seqs.get($('canvas',el));return p=>cv.draw(mo?sg(p,.24,.66):1)},
-  toon(el){const im=$$('img',el);return p=>{const s=(.5-p)*110;im.forEach((g,i)=>{const a=i?i*20+s:-30,b=i<4?(i+1)*20+s-.35:130;g.style.clipPath=`polygon(${a+5}% 0,${b+5}% 0,${b-5}% 100%,${a-5}% 100%)`})}}
- };
- const A=[];const add=(el,k,fn,rest)=>A.push({el,k,fn,rest,c:null});
- $$('.sc').forEach(el=>{const fn=F[el.dataset.f](el),r=$('.rng input',el);add(el,'pin',fn,()=>r?r.value/100:0);if(r)r.oninput=()=>{const s=$('canvas',el);s&&seqs.get(s).load();fn(r.value/100)}});
- $$('.run,.toon').forEach(el=>add(el,'pass',F[el.dataset.f](el),()=>.5));
- $$('.full').forEach(el=>add(el,'in',p=>el.style.setProperty('--k',es(p)),()=>1));
- $$('.ch h2').forEach(el=>add(el,'in',p=>{el.style.fontStretch=75+50*es(p)+'%'},()=>1));
-
- // one loop: reads first, then writes, eased so the wheel feels smooth
- let go=0,was=0;const tick=now=>{go=0;const ez=1-Math.exp(-Math.min(120,was?now-was:16)/75);was=now;const V=innerHeight;stop.classList.toggle('sm',scrollY>V*.6);if(!mo)return;let more=0;
-  const R=A.map(a=>a.el.getBoundingClientRect());
-  A.forEach((a,i)=>{const r=R[i];if(r.bottom<-V||r.top>2*V)return;if(!a.on){a.on=1;$$('img',a.el).forEach(i=>i.loading='eager');const s=$('canvas',a.el);s&&seqs.get(s).load()}
-   const t=C(a.k==='pin'?-r.top/Math.max(1,r.height-V):a.k==='pass'?(V-r.top)/(V+r.height):(V-r.top)/(V*.62));
-   if(a.c===null)a.c=t;else if(a.c===t)return;const d=t-a.c;a.c=Math.abs(d)<.0006?t:a.c+d*ez;a.fn(a.c);if(a.c!==t)more=1});
-  if(more)ask();else was=0};
- const ask=()=>{if(!go)go=requestAnimationFrame(tick)};
- addEventListener('scroll',ask,{passive:true});
- const fit=()=>{H.style.setProperty('--ht',Math.min(0,innerHeight-$('.hero').offsetHeight)+'px');seqs.forEach(s=>s.reset());A.forEach(a=>a.c=null);ask()};
- addEventListener('resize',fit);
- const set=()=>{const a=$$('.ch,#cv,#contact').find(s=>s.getBoundingClientRect().bottom>80),y=a.getBoundingClientRect().top;H.classList.toggle('mo',mo);stop.textContent=mo?'Pause motion':'Play motion';stop.classList.toggle('off',!mo);
-  if(scrollY>innerHeight/2)scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'});A.forEach(a=>{a.c=null;if(!mo)a.fn(a.rest())});fit();$$('video').forEach(run)};
- stop.onclick=()=>{mo=!mo;set()};set();
-
- // once the first screen is in, fetch the rest in page order so fast scrolling never shows gaps
- addEventListener('load',()=>{const q=$$('img[loading=lazy]'),nx=()=>{const i=q.shift();if(!i)return;if(i.naturalWidth)return nx();i.onload=i.onerror=nx;i.loading='eager'};nx();nx();nx();nx()});
-
- const pics=$$('[data-z]'),box=$('#box');let at=0;
- const show=i=>{at=(i+pics.length)%pics.length;const p=pics[at];$('img',box).src=p.src;$('img',box).alt=p.alt;$('p',box).textContent=p.alt};
- pics.forEach((p,i)=>{const b=document.createElement('button');b.className='z';b.type='button';b.ariaLabel='Enlarge: '+p.alt;p.replaceWith(b);b.append(p);b.style.cssText='display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in';b.onclick=()=>{show(i);box.showModal()}});
+ // ---- picture viewer ----
+ const zs=$$('.z');let at=0;
+ const show=i=>{at=(i+zs.length)%zs.length;const p=$('img',zs[at]);$('img',box).src=p.src;$('img',box).alt=p.alt;$('p',box).textContent=zs[at].dataset.c};
+ zs.forEach((b,i)=>b.onclick=()=>{show(i);box.showModal()});
  $$('[data-d]').forEach(b=>b.onclick=()=>+b.dataset.d?show(at+ +b.dataset.d):box.close());
  box.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
  box.onclick=e=>{if(e.target===box||e.target.tagName==='IMG')box.close()};
+
+ // ---- frame by frame scenes: only the frames near the current one stay decoded ----
+ const N=90,reel=el=>{
+  const c=$('canvas',el),x=c.getContext('2d'),bl=[],bm=new Map,now=new Set;let want=0,drawn=-1,on=0;
+  const draw=()=>{let b=-1;bm.forEach((_,i)=>{if(b<0||Math.abs(i-want)<Math.abs(b-want))b=i});if(b<0||b===drawn)return;const m=bm.get(b);if(c.width!==m.width){c.width=m.width;c.height=m.height}x.drawImage(m,0,0);drawn=b};
+  const fill=()=>{bm.forEach((m,i)=>{if(Math.abs(i-want)>18&&i!==drawn){m.close();bm.delete(i)}});
+   for(let d=0;d<13&&now.size<5;d++)for(const i of [want+d,want-d]){if(i<0||i>=N||!bl[i]||bm.has(i)||now.has(i)||now.size>4)continue;now.add(i);createImageBitmap(bl[i]).then(m=>{now.delete(i);bm.set(i,m);draw();fill()},()=>now.delete(i))}};
+  const load=async()=>{if(on)return;on=1;const st=small?3:1,q=[...Array(N).keys()].filter(i=>i%st===0||i===N-1).sort((a,b)=>(a%9>0)-(b%9>0)||a-b);
+   const w=async()=>{while(q.length){const i=q.shift();try{const r=await fetch(`seq/${el.dataset.seq}/${String(i).padStart(2,'0')}.webp`);if(r.ok){bl[i]=await r.blob();if(Math.abs(i-want)<13)fill()}}catch{}}};await Promise.all([w(),w(),w(),w(),w(),w()])};
+  return{load,to(t){load();const i=Math.round(cl(t)*(N-1));if(i!==want||drawn<0){want=i;draw();fill()}},rest(){bm.forEach((m,i)=>{if(i!==drawn){m.close();bm.delete(i)}})}}};
+
+ // ---- scenes. u is 0 when the stage locks, L when it lets go; before 0 it is arriving ----
+ const P=.47;
+ const S=$$('.sc').map(el=>{const s={el,k:el.dataset.k,L:+el.style.getPropertyValue('--len'),A:+el.dataset.a,inn:$('.in',el),hd:$('.hd',el),h:$('.od',el)||$('h2',el),sub:$('.hd p',el),card:$('.card',el),cap:$('.cap',el)};
+  s.main=$('.main',el)||s.card;s.ph=s.card.matches('.rail')?[...s.card.children]:[];s.c0=s.cap.textContent;s.it=[...s.main.children].filter(e=>!e.matches('.edge'));s.edge=$('.edge',el);s.od=$('.od>div',el);if(s.k==='seq'){s.reel=reel(s.main);s.rng=$('input',el);if(s.rng)s.rng.oninput=()=>{s.card.classList.add('hand');s.reel.to(s.rng.value/100);if(!mo)$('img',s.card).style.visibility='hidden'}}
+  s.R=[];for(let a=s.k==='hero'?.64:0,b=/hero|wipe|flow/.test(s.k)?P:s.A||1;a<=s.A+.001;a+=b)s.R.push(a);for(let j=1;j<s.ph.length;j++)s.R.push(s.A+j*P);return s});
+ const dwell=x=>{const i=Math.floor(x+.0001);return i+es(x-i,.14,.86)};
+ const fade=(s,p)=>op(s.cap,s.co*(1-es(Math.abs(p-Math.round(p)),.08,.4)));
+ const say=(s,t)=>{if(s.txt!==t){s.txt=t;s.cap.textContent=t}};
+ const arrive=(s,u)=>{const k=1-es(u,-.66,-.02),c=1-es(u,-.88,-.02),o=es(u,s.L+.22,s.L+.95);
+  tf(s.hd,`translateY(${k*V*.3}px) scale(${1+k*s.big})`);if(s.sub)op(s.sub,es(u,-.28,-.02));s.co=es(u,-.2,-.02);op(s.cap,s.co);
+  tf(s.card,`perspective(1400px) translateY(${c*V*.36}px) rotateX(${c*42}deg) scale(${1-c*.26})`);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9);
+  // with the scene standing still, the photos come in one by one, whole and centered
+  if(s.ph.length){const p=dwell(cl((u-s.A)/P,0,s.ph.length-1)),on=es(u,s.A-.34,s.A-.04);s.ph.forEach((c,j)=>{const d=cl(j-p,-2,2),a=Math.min(1,Math.abs(d)),v=(1-a*.6)*(j?on:1);tf(c,`translateX(calc(${(d*100).toFixed(2)}% + ${(d*W*.03).toFixed(1)}px)) scale(${1-a*.08})`);op(c,Math.max(.002,Math.abs(d)>1.9?0:v));c.style.pointerEvents=v<.2?'none':''});
+   s.rp=p;const n=Math.round(p);say(s,n?s.ph[n].dataset.c:s.c0);fade(s,p)}};
+ const cut=(i,s)=>{const a=i?i*20+s:-30,b=i<4?(i+1)*20+s-.35:130;return `polygon(${a+5}% 0,${b+5}% 0,${b-5}% 100%,${a-5}% 100%)`};
+ $$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));
+ const F={
+  hero(s,u){ // the opening shrinks into a picture, then the next ones land on top of it like cards
+   const t=es(u,.02,.6),a=es(u,0,.26),k=1-es(u,.4,.62),o=es(u,s.L+.22,s.L+.95),e=s.it.map((_,j)=>j?es(u,.64+(j-1)*P+.05,.64+j*P-.03):1);
+   op(s.open,1-a);tf(s.open,`translateY(${-a*V*.16}px)`);s.open.style.visibility=a<1?'':'hidden';
+   op(s.hd,1-k);tf(s.hd,`translateY(${k*V*.2}px) scale(${1+k*.5})`);
+   s.it.forEach((c,j)=>{let d=0;for(let n=j+1;n<e.length;n++)d+=e[n];const q=1-e[j];
+    if(!j){tf(c,`translate(${s.dx*(1-t)}px,${s.dy*(1-t)-d*s.ch*.024}px) scale(${mix(s.cov,1,t)*(1-d*.045)})`);c.style.borderRadius=16*t+'px'}
+    else tf(c,`translateY(${q*V*1.05-d*s.ch*.024}px) rotate(${q*(j%2?9:-9)}deg) scale(${1-d*.045})`)});
+   const p=e.reduce((a,b)=>a+b,-1);say(s,s.it[Math.round(p)].dataset.c);s.co=es(u,.46,.62);fade(s,p);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9)},
+  wipe(s,u){arrive(s,u);const n=s.it.length-1,p=dwell(cl(u/P,0,n)),f=p%1,m=s.od.children.length;
+   s.it.forEach((g,j)=>{const v=cl(p-j+1);g.style.clipPath=j?`inset(0 ${(1-v)*100}% 0 0)`:'';g.style.visibility=!j||v>0?'':'hidden'});
+   op(s.edge,f>0.001&&f<.999?1:0);tf(s.edge,`translateX(${f*100}%)`);tf(s.od,`translateY(${-(p+Math.min(1,s.rp||0))*100/m}%)`)},
+  seq(s,u){arrive(s,u);const t=seg(u,.03,s.A-.03);s.reel.to(t);if(s.rng)s.rng.value=t*100},
+  flow(s,u){arrive(s,u);const p=dwell(cl(u/P,0,s.it.length-1));say(s,s.it[Math.round(p)].dataset.c);fade(s,p);
+   s.it.forEach((c,j)=>{const d=j-p,a=Math.abs(d);tf(c,`perspective(1500px) translateX(${d*88}%) translateZ(${-a*170}px) rotateY(${cl(d,-1,1)*-34}deg)`);c.style.zIndex=9-Math.round(a*2);op(c,cl(2.1-a))})},
+  glow(s,u){arrive(s,u);s.main.style.setProperty('--l',mix(-24,112,.32*es(u,-.6,-.02)+.68*es(u,.04,s.A-.03)))},
+  toon(s,u){arrive(s,u);const t=es(u,0,s.A-.03);s.it.forEach((g,i)=>g.style.clipPath=cut(i,92*(1-t)))}
+ };
+ S[0].open=$('.open');
+ const hills=$$('.hill').map(el=>({el,p:el.parentNode})),ups=$$('.job,.side li,#contact>:not(.hill):not(h2),#cv>h2,.words small').map(el=>({el})),big=$('#contact h2'),wp=$('.words p');
+ wp.innerHTML=wp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('span',wp);
+ const yOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+ let rest=[{y:0}];
+ const measure=()=>{V=mo?$('.st').offsetHeight:innerHeight;W=H.clientWidth;S.forEach(s=>{s.y=yOf(s.el);s.big=cl((W-40)/s.h.offsetWidth-1,0,.85)});
+  const s=S[0],c=s.card,w=c.offsetWidth,h=c.offsetHeight;let x=0,y=0;for(let e=c;e&&!e.matches('.st');e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}s.cov=Math.max(W/w,V/h)*1.002;s.ch=h;s.dx=W/2-x-w/2;s.dy=V/2-y-h/2;
+  hills.forEach(h=>h.y=yOf(h.p));ups.forEach(u=>u.y=yOf(u.el));wp.y=yOf(wp);wp.h=wp.offsetHeight;big.y=yOf(big);
+  const m=H.scrollHeight-innerHeight,cv=$('#cv'),cy=yOf(cv),ch=cv.offsetHeight-V,cn=Math.max(1,Math.ceil(ch/(V*.62)));
+  rest=[[0],...S.flatMap(s=>s.R.map(u=>[s.y+u*V,s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9)};
+ const paint=()=>{if(!mo)return;const y=scrollY;
+  S.forEach(s=>{const u=(y-s.y)/V,live=u>-1.05&&u<s.L+1.05;if(live)F[s.k](s,u);else if(s.live&&s.reel)s.reel.rest();s.live=live});
+  hills.forEach(h=>{const u=(y-h.y)/V;if(u>-1.1&&u<.1)tf(h.el,`scaleY(${1-es(u,-1,-.12)})`)});
+  ups.forEach(e=>{const t=es(y+V-e.y,0,V*.13);if(t!==e.t){e.t=t;op(e.el,t);tf(e.el,`translateY(${(1-t)*70}px)`)}});
+  {const t=seg(y+V*.86-wp.y,0,wp.h+V*.1)*ws.length;ws.forEach((w,i)=>{const o=(.16+.84*cl(t-i)).toFixed(2);if(w.o!==o)op(w,w.o=o)})}
+  tf(big,`scaleX(${mix(.55,1,es(y+V-big.y,0,V*.5))})`);stop.classList.toggle('sm',y>V*.3)};
+
+ // ---- one gesture, one step: however hard the wheel spins, the page glides to the next resting point and waits there ----
+ let raf=0,lt=0,tw=null,next=0,last=0,ld=0,done=0;
+ const lim=y=>cl(y,0,H.scrollHeight-innerHeight),at0=y=>scrollTo({top:y,behavior:'instant'}),ez=x=>ss(1-Math.pow(1-x,1.45));
+ const tick=t=>{const d=cl(t-lt,1,40);lt=t;tw.r+=(tw.w-tw.r)*.14;tw.p=Math.min(1,tw.p+d/tw.ms*tw.r);at0(mix(tw.a,tw.b,ez(tw.p)));paint();
+  if(tw.p<1){raf=requestAnimationFrame(tick);return}raf=0;done=t;if(next){const n=next;next=0;step(n)}};
+ const halt=()=>{cancelAnimationFrame(raf);raf=0;next=0};
+ const glide=(y,ms)=>{cancelAnimationFrame(raf);const a=scrollY,b=lim(y);tw={a,b,p:0,r:1,w:1,ms:ms||560+430*Math.min(1.4,Math.abs(b-a)/V)};lt=performance.now();raf=requestAnimationFrame(tick)};
+ const step=d=>{const y=scrollY,n=d>0?rest.find(r=>r.y>y+4):rest.findLast(r=>r.y<y-4);if(n)glide(n.y,d>0&&n.y-y>V*.4?n.ms:0)};
+ const gesture=d=>{const n=performance.now(),fresh=n-last>150||d!==ld;last=n;ld=d;
+  if(raf){if(d*(tw.b-tw.a)<0){next=0;step(d)}else if(fresh){next=d;tw.w=2.1}}else if(fresh||n-done>240)step(d)};
+ // touch and trackpad scroll freely; when they stop with a picture half in, it finishes coming in
+ let hold=0;for(const [e,v] of [['touchstart',1],['touchend',0],['touchcancel',0]])addEventListener(e,()=>{hold=v;if(v)halt()},{passive:true});
+ addEventListener('scrollend',()=>{if(raf||!mo||hold||box.open)return;const y=scrollY;if(!S.some(s=>y>s.y+V*(s.k==='hero'?.2:0)&&y<s.y+(s.L-.2)*V))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
+ const go=y=>{halt();y=lim(y);if(Math.abs(y-scrollY)<V*1.5){glide(y);return}B.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease-out'})}};
+ addEventListener('wheel',e=>{if(!mo||box.open||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const w=e.wheelDeltaY,n=w?(w%120?0:-w):e.deltaMode===1?e.deltaY:0;if(!n){halt();return}
+  e.preventDefault();gesture(Math.sign(n))},{passive:false});
+ addEventListener('keydown',e=>{if(!mo||small||box.open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const c=e.key,sp=c===' '&&!/BUTTON|^A$/.test(e.target.tagName),d={ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1}[c]||(sp?(e.shiftKey?-1:1):0);
+  if(d){e.preventDefault();gesture(d)}else if(c==='Home'||c==='End'){e.preventDefault();go(c==='Home'?0:1e9)}});
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();go(yOf(el)+(el.matches('.sc')?V*(el.id==='crimson'?.64:0):0))});
+ let ask=0;addEventListener('scroll',()=>{if(raf||ask)return;ask=requestAnimationFrame(()=>{ask=0;paint()})},{passive:true});
+
+ // ---- load the next scenes before you reach them; clips run only while you see them ----
+ const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);$$('img',e.target).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});if(mo)S.find(s=>s.el===e.target)?.reel?.load()}),{rootMargin:'250% 0px'});
+ $$('section').forEach(s=>near.observe(s));
+ const vs=$$('video'),run=v=>{if(mo&&v.vis){if(!v.src)v.src=small&&v.dataset.s||v.dataset.v;v.play().catch(()=>{})}else v.pause()};
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.vis=e.isIntersecting;run(e.target)}),{rootMargin:'12% 0px'});vs.forEach(v=>seen.observe(v));
+
+ const wipeOff=()=>{[...S.flatMap(s=>[s.hd,s.sub,s.card,s.cap,s.inn,s.od,s.edge,s.open,s.main,...s.ph,...(s.k==='toon'?[]:s.it)]),...hills.map(h=>h.el),...ups.map(u=>(u.t=-1,u.el)),...ws.map(w=>(w.o=0,w)),big].forEach(e=>{if(e)for(const p of ['transform','opacity','visibility','clip-path','z-index','border-radius','--l','pointer-events'])e.style.removeProperty(p)});$$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));S.forEach(s=>{if(s.ph.length||s.k==='flow')say(s,s.c0)});S[0].txt='';say(S[0],S[0].it[0].dataset.c);$$('.rng input').forEach(r=>r.value=100)};
+ const set=()=>{const a=S.filter(s=>s.y<=scrollY+innerHeight/2).pop();H.classList.toggle('mo',mo);stop.textContent=mo?'Pause motion':'Play motion';stop.classList.toggle('off',!mo);
+  if(!mo)wipeOff();measure();vs.forEach(run);if(a&&scrollY>9)at0(yOf(a.el)+0);paint()};
+ stop.onclick=()=>{mo=!mo;mem(mo?'1':'0');halt();set()};
+ set();const re=()=>{measure();paint()};addEventListener('resize',re);addEventListener('load',re);document.fonts.ready.then(re);
 }
 </script></body></html>
