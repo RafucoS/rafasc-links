@@ -32,6 +32,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .idx span{display:block;aspect-ratio:16/8;overflow:hidden;border-radius:4px;margin-bottom:8px}
 .mo .idx img{transition:transform .5s}.idx a:hover img{transform:scale(1.06)}
 
+/* where you are, and a way to jump */
+#map{position:fixed;z-index:8;right:8px;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;color:var(--mi,#ffe8cc)}#map.on{opacity:1;visibility:visible}
+#map::before{content:"";position:absolute;right:0;top:-8px;bottom:-8px;width:40px;border-radius:8px;background:var(--mb,#2b0f0c);transition:width .28s cubic-bezier(.2,.8,.3,1)}#map:is(:hover,.fly,:focus-within)::before{width:236px}
+#map a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:40px;height:34px;padding-right:6px}
+#map i{width:12px;height:3px;border-radius:2px;background:currentColor;opacity:.6;transition:width .25s,opacity .25s}#map a:hover i{width:20px;opacity:1}#map [aria-current] i{width:28px;opacity:1}
+#map b{position:absolute;right:100%;white-space:nowrap;padding:4px 8px;font-size:16px;line-height:1.35;font-weight:550;opacity:0;visibility:hidden;transform:translateX(10px);transition:opacity .25s,transform .25s,visibility .25s}#map [aria-current] b{font-weight:750}
+#map:hover b,#map.fly b,#map:focus-within b{opacity:1;visibility:visible;transform:none}
+
 /* a scene: the stage stays put while the wheel moves what is on it */
 main,footer{overflow-x:clip}
 section,footer{position:relative;background:var(--bg);color:var(--ink)}
@@ -41,20 +49,27 @@ section,footer{position:relative;background:var(--bg);color:var(--ink)}
 .cap{min-height:1.4em}
 .card{--cw:min(100vw - 15px - 2*var(--m),(100svh - 80px - 21svh - var(--x,0px))*var(--r,1.7778));width:var(--cw);aspect-ratio:var(--r,1.7778);position:relative;border-radius:14px}
 .card>*,.toon>*{border-radius:inherit}
-.wipe,.toon,.seq,.glow{overflow:hidden}
+.wipe,.toon,.seq,.glow,figure{overflow:hidden}
 .z{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
 .seq>*,.toon>*{position:absolute;inset:0}
+.cmp{overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--a:50}.cmp img{position:absolute;inset:0;pointer-events:none}
+.cmp img:nth-of-type(2){clip-path:inset(0 0 0 calc(var(--a)*1%))}
+.cmp .bar{position:absolute;top:0;bottom:0;width:56px;margin-left:-28px;left:calc(var(--a)*1%);border-radius:0;outline-offset:-4px;background:linear-gradient(#ffe8cc,#ffe8cc) center/3px 100% no-repeat}
+.cmp .bar::before,.cmp .bar::after{content:"";position:absolute;top:50%;left:50%}
+.cmp .bar::before{width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffe8cc;box-shadow:0 6px 22px #0008;transition:transform .25s}.cmp:hover .bar::before{transform:scale(1.08)}.cmp.held .bar::before{transform:scale(.94)}
+.cmp .bar::after{width:26px;height:14px;margin:-7px -13px;background:#2b0f0c;clip-path:polygon(0 50%,9px 0,9px 100%,0 50%,26px 50%,17px 0,17px 100%,26px 50%)}
+.tag{position:absolute;bottom:16px;border-radius:4px;transform:translateX(-50%);background:#1d0907;color:#ffe8cc;padding:5px 12px;font-weight:600;font-size:16px;white-space:nowrap;pointer-events:none}
 .od,.edge{display:none}
 html:not(.mo) :is(.deck,.flow,.wipe,.rail){width:100%;aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;overflow:visible}
 html:not(.mo) :is(.deck,.flow,.wipe,.rail)>*{aspect-ratio:16/9;border-radius:10px}
-.seq{position:relative}html:not(.mo) .rail>.main{grid-column:1/-1}html:not(.mo) .rail>.wipe{aspect-ratio:auto}
+.seq{position:relative}html:not(.mo) .rail>:is(.main,figure:first-child){grid-column:1/-1}html:not(.mo) .rail>.wipe{aspect-ratio:auto}
 .mo .sc{height:calc(100svh*(1 + var(--len)))}
 .mo .st{position:sticky;top:0;height:100svh;overflow:clip}
 .mo .in{height:100svh;padding-block:0;will-change:transform}
 .mo :is(.deck,.flow,.wipe,.rail)>*{position:absolute;inset:0}
 .mo .rail>*{height:100%}
 .mo :is(.deck,.flow)>*,.mo .rail>.z{height:100%;box-shadow:0 24px 60px -18px #0009}
-.mo :is(.card,.hd,.deck>*,.flow>*,.rail>*){will-change:transform}
+.mo :is(.card,.hd,.deck>*,.flow>*,.rail>*,.wipe>img){will-change:transform}
 .mo .seq>img{visibility:hidden}
 .mo .od{display:block;height:1.14em;line-height:1.14;overflow:hidden}.od b{display:block;height:1.14em;font-weight:inherit;white-space:nowrap}
 .mo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -91,12 +106,14 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:14p
 dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;border-radius:4px;font-weight:600}dialog span{display:flex;gap:8px;flex:none}
 
 @media(max-width:860px){
+ #map{display:none}
  .top{padding-right:56px}#stop{right:10px;width:44px;padding:0;gap:0;justify-content:center;font-size:0}
  .intro,.cols{grid-template-columns:minmax(0,1fr)}
  .idx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none}.idx a{flex:0 0 44%;scroll-snap-align:start}
  .job{grid-template-columns:minmax(0,1fr)}
  .card{--cw:calc(100vw - 28px)}.in{padding-inline:14px}
  .cap{min-height:2.8em}
+ .tag{font-size:14px;padding:3px 8px;bottom:9px}.cmp .bar::before{width:42px;height:42px;margin:-21px}
  .open::before{background:linear-gradient(0deg,#2b0f0c 8%,#2b0f0cd9 46%,#2b0f0c00 80%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
 }
 .mo h1{animation:w 1.5s cubic-bezier(.16,.8,.24,1) both}@keyframes w{from{font-stretch:75%}}
@@ -113,8 +130,9 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
 </head><body>
 
 <button id="stop" type="button">Pause motion</button>
+<nav id="map" aria-label="Sections"></nav>
 <main>
-<section class="sc" id="crimson" data-k="hero" data-a="2.05" style="--len:2.25;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><header class="open">
+<section class="sc" id="crimson" data-k="hero" data-a="2.05" data-b="0" style="--len:2.25;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><header class="open" id="top">
  <div class="top"><nav aria-label="Page"><a href="#crimson">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav></div>
  <div>
   <h1>Rafa Sanchis</h1>
@@ -126,30 +144,29 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  </div>
 </header><div class="in">
  <div class="hd"><h2>Crimson Tale</h2><p>Environment art for the first-person adventure we are making at Thruster Games. Published by JanduSoft and coming to <a href="https://store.steampowered.com/app/3485290/">Steam in 2027</a>.</p></div>
- <div class="deck card"><figure id="hv0" data-c="My part: blockout, modelling, texturing, shaders, lighting and performance."><video id="hv" data-v="vid/bosque.mp4" data-s="vid/bosque_s.mp4" muted loop playsinline preload="none" poster="img/bosque_poster.webp" aria-label="Walking through the autumn forest of Crimson Tale"></video></figure><button type="button" class="z" aria-label="Enlarge: Ruined church hall with banners, candles and warm light" data-c="Set dressing: a vampire church that feels lived-in."><img decoding="async" src="img/iglesia1.webp" loading="lazy" alt="Ruined church hall with banners, candles and warm light"></button><figure data-c="Lighting: dark catacombs that stay readable, captured in engine."><video data-v="vid/cripta.mp4" poster="img/cripta_poster.webp" muted loop playsinline preload="none" aria-label="Camera moving through the catacombs towards a stone cross" data-c="Camera moving through the catacombs towards a stone cross"></video></figure><button type="button" class="z" aria-label="Enlarge: Church exterior seen through an arch and autumn trees" data-c="Composition: the arch frames the way to the church."><img decoding="async" src="img/iglesia7.webp" loading="lazy" alt="Church exterior seen through an arch and autumn trees"></button></div>
+ <div class="deck card"><figure id="hv0" data-c="My part: blockout, modelling, texturing, shaders, lighting and performance."><video id="hv" data-v="vid/bosque.mp4" data-s="vid/bosque_s.mp4" muted loop playsinline preload="none" poster="img/bosque_poster.webp" aria-label="Walking through the autumn forest of Crimson Tale"></video></figure><button type="button" class="z" aria-label="Enlarge: Ruined church hall with banners, candles and warm light" data-c="Set dressing: a vampire church that feels lived-in."><img decoding="async" src="img/iglesia1.webp" loading="lazy" alt="Ruined church hall with banners, candles and warm light"></button><figure data-c="Lighting: dark catacombs that stay readable, captured in engine."><video data-v="vid/cripta.mp4" poster="img/cripta_poster.webp" muted loop playsinline preload="none" aria-label="Camera moving through the catacombs towards a stone cross" data-c="Camera moving through the catacombs towards a stone cross"></video></figure><button type="button" class="z" aria-label="Enlarge: Old windmill among autumn trees, stone walls and rocks" data-c="Composition: the windmill stands clear against the sky, so you always know where to go."><img decoding="async" src="img/bosque4.webp" loading="lazy" alt="Old windmill among autumn trees, stone walls and rocks"></button></div>
  <div class="cap"></div>
 </div></div></section>
-<section class="sc" id="forest" data-k="wipe" data-a="0.94" style="--len:1.14;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><div class="in">
- <div class="hd"><h2 class="sr">From wireframe to final light</h2><div class="od" aria-hidden="true"><div><b>Wireframe</b><b>Clay render</b><b>Final light</b></div></div></div>
- <div class="wipe card" style="--x:12px"><img decoding="async" src="img/wire.webp" loading="lazy" alt="Forest path as wireframe"><img decoding="async" src="img/clay.webp" loading="lazy" alt="The same path as a clay render"><img decoding="async" src="img/final.webp" loading="lazy" alt="The same path, final render"><i class="edge"></i></div>
+<section class="sc" id="forest" data-k="cmp" data-a="0" data-b="0" style="--len:0.20;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><div class="in">
+ <div class="hd"><h2>From wireframe to final light</h2><p>Drag the bar across the picture to compare them.</p></div>
+ <div class="cmp card"><img decoding="async" src="img/wire.webp" loading="lazy" alt="Forest path as wireframe"><img decoding="async" src="img/final.webp" loading="lazy" alt="The same path, final render"><b class="tag" aria-hidden="true">Wireframe</b><b class="tag" aria-hidden="true">Final</b><i class="bar" role="slider" tabindex="0" aria-label="Wireframe or final render" aria-valuemin="0" aria-valuemax="100"></i></div>
  <div class="cap">Shape first, then color and light. Team project, with Aidan Yélamos Berbel and Pol Rovira. The scenes combine my own models with licensed assets.</div>
 </div></div></section>
-<section class="sc" id="castle" data-k="seq" data-a="0.94" style="--len:2.55;--bg:#bccb52;--ink:#10233a"><i class="hill"></i><div class="st"><div class="in">
+<section class="sc" id="castle" data-k="seq" data-a="0.94" data-b="0" style="--len:2.08;--bg:#bccb52;--ink:#10233a"><i class="hill"></i><div class="st"><div class="in">
  <div class="hd"><h2>Modular kits</h2><p>Walls, arches, pillars and stairs that snap together, so a few pieces grow into a whole place. Here, a castle ruin in Unreal Engine 5.</p></div>
  <div class="rail card">
   <div class="seq main" data-seq="castillo_c" style="background:url(img/castillo_0.webp) center/cover"><img decoding="async" src="img/castillo_fin.webp" loading="lazy" alt="Castle ruins built from modular pieces on a meadow"><canvas aria-hidden="true"></canvas></div>
   <button type="button" class="z" aria-label="Enlarge: The finished ruin with ivy, stairs and a fire bowl" data-c="Set dressing: loose stones and plants tell you how old it is."><img decoding="async" src="img/ruina1.webp" loading="lazy" alt="The finished ruin with ivy, stairs and a fire bowl"></button>
   <button type="button" class="z" aria-label="Enlarge: The ruin from the side, with its open arch" data-c="The same pieces, turned and stacked, make every wall."><img decoding="async" src="img/ruina2.webp" loading="lazy" alt="The ruin from the side, with its open arch"></button>
-  <button type="button" class="z" aria-label="Enlarge: Close view of carved stone blocks and ivy" data-c="Chunky bevels and big shapes that read from far away."><img decoding="async" src="img/cas_det.webp" loading="lazy" alt="Close view of carved stone blocks and ivy"></button>
  </div>
  <div class="cap">Ivy, rubble and firelight go in last and hide the grid.</div>
 </div></div></section>
-<section class="sc" id="house" data-k="flow" data-a="1.41" style="--len:1.61;--bg:#eda63f;--ink:#2a1408"><i class="hill"></i><div class="st"><div class="in">
+<section class="sc" id="house" data-k="flow" data-a="0.94" data-b="0" style="--len:1.14;--bg:#eda63f;--ink:#2a1408"><i class="hill"></i><div class="st"><div class="in">
  <div class="hd"><h2>Stylized worlds</h2><p>Architecture, plants, water and evening light that belong to the same place. Here, a house by the river.</p></div>
- <div class="flow card"><button type="button" class="z" aria-label="Enlarge: Timber-frame house by a river at sunset" data-c="Built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit."><img decoding="async" src="img/casa1.webp" loading="lazy" alt="Timber-frame house by a river at sunset"></button><button type="button" class="z" aria-label="Enlarge: The house from the water, with a rowing boat" data-c="Shape language: thick beams, soft corners, a roof that leans out."><img decoding="async" src="img/casa2.webp" loading="lazy" alt="The house from the water, with a rowing boat"></button><button type="button" class="z" aria-label="Enlarge: The house behind the rocks and the river" data-c="Water, rocks and grass share one palette."><img decoding="async" src="img/casa3.webp" loading="lazy" alt="The house behind the rocks and the river"></button><button type="button" class="z" aria-label="Enlarge: The house framed by dark leaves" data-c="Composition: dark leaves in front push the house back."><img decoding="async" src="img/casa4.webp" loading="lazy" alt="The house framed by dark leaves"></button></div>
+ <div class="flow card"><button type="button" class="z" aria-label="Enlarge: Timber-frame house by a river at sunset" data-c="Built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit."><img decoding="async" src="img/casa1.webp" loading="lazy" alt="Timber-frame house by a river at sunset"></button><button type="button" class="z" aria-label="Enlarge: The house from the water, with a rowing boat" data-c="Shape language: thick beams, soft corners, a roof that leans out."><img decoding="async" src="img/casa2.webp" loading="lazy" alt="The house from the water, with a rowing boat"></button><button type="button" class="z" aria-label="Enlarge: The house framed by dark leaves" data-c="Composition: dark leaves in front push the house back."><img decoding="async" src="img/casa4.webp" loading="lazy" alt="The house framed by dark leaves"></button></div>
  <div class="cap">Built in Unreal Engine 4 in 2021. These stills carry a 2026 light and color edit.</div>
 </div></div></section>
-<section class="sc" id="cemetery" data-k="glow" data-a="0.47" style="--len:2.08;--bg:#071b1d;--ink:#e3f0dc"><i class="hill"></i><div class="st"><div class="in">
+<section class="sc" id="cemetery" data-k="glow" data-a="0.47" data-b="0" style="--len:2.08;--bg:#071b1d;--ink:#e3f0dc"><i class="hill"></i><div class="st"><div class="in">
  <div class="hd"><h2>Light and mood</h2><p>Warm lanterns against a cold night show you where to go. Here, a small modular cemetery.</p></div>
  <div class="rail card">
   <div class="glow main"><button type="button" class="z" aria-label="Enlarge: Stylized cemetery gate with glowing lanterns" data-c="Stylized cemetery gate with glowing lanterns"><img decoding="async" src="img/cem3.webp" loading="lazy" alt="Stylized cemetery gate with glowing lanterns"></button></div>
@@ -161,27 +178,27 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
 </div></div></section>
 <section class="words" id="materials" style="--bg:#03458f;--ink:#ffffff"><i class="hill"></i><p>I build procedural materials in Unreal Engine. Water, snow, moss and drawn looks that any artist can change with a few sliders.</p>
  <small>In the next three scenes only the material changes. They come from <a href="https://www.fab.com/sellers/RafaSC">my work on Fab</a>.</small></section>
-<section class="sc" id="water" data-k="wipe" data-a="0.94" style="--len:2.55;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
- <div class="hd"><h2 class="sr">Procedural water</h2><div class="od" aria-hidden="true"><div><b>Ocean water</b><b>Tropical water</b><b>Swamp water</b><b>Stylized water</b></div></div><p>No textures. Foam, depth and waves all come from math inside <a href="https://www.fab.com/listings/63a444e4-623b-4088-9ccf-319bbf898bff">one material</a>.</p></div>
+<section class="sc" id="water" data-k="wipe" data-a="1.41" data-b="0.47" style="--len:2.55;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+ <div class="hd"><h2 class="sr">Procedural water</h2><div class="od" aria-hidden="true"><div><b>Stylized water</b><b>Ocean water</b><b>Tropical water</b><b>Swamp water</b><b>Stylized water</b></div></div><p>No textures. Foam, depth and waves all come from math inside <a href="https://www.fab.com/listings/63a444e4-623b-4088-9ccf-319bbf898bff">one material</a>.</p></div>
  <div class="rail card" style="--x:-28px">
-  <div class="wipe main"><img decoding="async" src="img/agua1.webp" loading="lazy" alt="The bay with deep ocean water"><img decoding="async" src="img/agua2.webp" loading="lazy" alt="The bay with tropical water"><img decoding="async" src="img/agua3.webp" loading="lazy" alt="The bay with swamp water and algae"><i class="edge"></i></div>
   <figure data-c="River and waterfall are drawn with a spline, and the flow follows it."><video data-v="vid/agua.mp4" data-s="vid/agua_s.mp4" poster="img/agua_poster.webp" muted loop playsinline preload="none" aria-label="Camera circling a stylized island with a waterfall" data-c="Camera circling a stylized island with a waterfall"></video></figure>
+  <div class="wipe main"><img decoding="async" src="img/agua1.webp" loading="lazy" alt="The bay with deep ocean water"><img decoding="async" src="img/agua2.webp" loading="lazy" alt="The bay with tropical water"><img decoding="async" src="img/agua3.webp" loading="lazy" alt="The bay with swamp water and algae"><i class="edge"></i></div>
   <button type="button" class="z" aria-label="Enlarge: The island in full sun, waves breaking on the shore" data-c="Foam appears where the water meets land, rocks and floating props."><img decoding="async" src="img/agua_sol.webp" loading="lazy" alt="The island in full sun, waves breaking on the shore"></button>
   <button type="button" class="z" aria-label="Enlarge: Waterfall turning into a river" data-c="The waterfall makes its own foam and mist where it lands."><img decoding="async" src="img/agua_cas.webp" loading="lazy" alt="Waterfall turning into a river"></button>
  </div>
  <div class="cap">Each look is a set of parameters on the same material.</div>
 </div></div></section>
-<section class="sc" id="snow" data-k="seq" data-a="0.75" style="--len:0.95;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+<section class="sc" id="snow" data-k="seq" data-a="0.75" data-b="0" style="--len:0.95;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
  <div class="hd"><h2>Procedural snow</h2><p>One value brings the winter in. The <a href="https://www.fab.com/listings/41c125fa-9e66-40ae-95fc-5ef9eb07ed5e">same material</a> also lays down moss, leaves, sand or frost.</p></div>
  <div class="seq card" data-seq="nieve_b" style="--r:2.18;--x:16px;background:url(img/nieve_0.webp) center/cover"><img decoding="async" src="img/nieve_1.webp" loading="lazy" alt="Log cabin and trees covered in snow"><canvas aria-hidden="true"></canvas></div>
  <div class="cap"><label class="rng">Snow<input type="range" min="0" max="100" step=".5" value="100"></label></div>
 </div></div></section>
-<section class="sc" id="toon" data-k="toon" data-a="0.47" style="--len:0.67;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
+<section class="sc" id="toon" data-k="toon" data-a="0.47" data-b="0" style="--len:0.67;--bg:#03458f;--ink:#ffffff"><div class="st"><div class="in">
  <div class="hd"><h2>Toon shaders</h2><p>One scene, five <a href="https://www.fab.com/listings/d50c5d0e-699f-4dd6-9651-b4a6095d400a">drawn looks</a>, from soft anime to pencil sketch.</p></div>
  <div class="toon card" role="img" aria-label="One garden house split into five drawn looks"><img decoding="async" src="img/toon0.webp" loading="lazy" alt=""><img decoding="async" src="img/toon1.webp" loading="lazy" alt=""><img decoding="async" src="img/toon2.webp" loading="lazy" alt=""><img decoding="async" src="img/toon3.webp" loading="lazy" alt=""><img decoding="async" src="img/toon4.webp" loading="lazy" alt=""></div>
  <div class="cap">Other shader and tool work: <a href="https://www.fab.com/listings/322a5b7b-a98c-4b62-aa6f-77559603a79a">rope and chain physics</a>, <a href="https://www.fab.com/listings/c9c511d3-41e8-4d6a-b75b-523cd5ad6b21">see-through walls</a> and <a href="https://www.fab.com/listings/13e6d96a-1636-4459-91ac-5047d5530d20">painted edges</a>.</div>
 </div></div></section>
-<section class="sc" id="strongbox" data-k="seq" data-a="0.75" style="--len:2.83;--bg:#2b3431;--ink:#f1dfbf"><i class="hill"></i><div class="st"><div class="in">
+<section class="sc" id="strongbox" data-k="seq" data-a="0.75" data-b="0" style="--len:2.83;--bg:#2b3431;--ink:#f1dfbf"><i class="hill"></i><div class="st"><div class="in">
  <div class="hd"><h2>Game-ready props</h2><p>High poly detail baked down to a light low poly, then textured. Here, a Victorian strongbox.</p></div>
  <div class="rail card">
   <div class="seq main soft" data-seq="caja_b" style="background:url(img/caja_0.webp) center/cover"><img decoding="async" src="img/caja_1.webp" loading="lazy" alt="Victorian strongbox with its door open"><canvas aria-hidden="true"></canvas></div>
@@ -228,6 +245,9 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  $('#idx').innerHTML=[['crimson','iglesia1','Crimson Tale'],['castle','ruina1','Modular kits'],['house','casa1','Stylized worlds'],['cemetery','cem3','Light and mood'],['materials','agua1','Procedural materials'],['strongbox','caja_poster','Game-ready props']]
   .map(([id,im,t])=>`<a href="#${id}"><span><img src="img/s_${im}.webp" alt=""></span>${t}</a>`).join('');
 
+ const map=$('#map'),mk=[['top','Start'],['crimson','Crimson Tale'],['castle','Modular kits'],['house','Stylized worlds'],['cemetery','Light and mood'],['materials','Procedural materials'],['strongbox','Game-ready props'],['cv','Experience'],['contact','Contact']];
+ map.innerHTML=mk.map(([id,t])=>`<a href="#${id}"><b>${t}</b><i></i></a>`).join('');const ma=[...map.children],zones=$$('section,footer').map(el=>({el}));
+
  // ---- picture viewer ----
  const zs=$$('.z');let at=0;
  const show=i=>{at=(i+zs.length)%zs.length;const p=$('img',zs[at]);$('img',box).src=p.src;$('img',box).alt=p.alt;$('p',box).textContent=zs[at].dataset.c};
@@ -246,11 +266,24 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
    const w=async()=>{while(q.length){const i=q.shift();try{const r=await fetch(`seq/${el.dataset.seq}/${String(i).padStart(2,'0')}.webp`);if(r.ok){bl[i]=await r.blob();if(Math.abs(i-want)<13)fill()}}catch{}}};await Promise.all([w(),w(),w(),w(),w(),w()])};
   return{load,to(t){load();const i=Math.round(cl(t)*(N-1));if(i!==want||drawn<0){want=i;draw();fill()}},rest(){bm.forEach((m,i)=>{if(i!==drawn){m.close();bm.delete(i)}})}}};
 
+ // ---- wireframe or final: one bar that follows the hand ----
+ const cmp=el=>{const bar=$('.bar',el),tags=$$('.tag',el);let v=50,to=50,id=0,on=0,x0=0,held=0;
+  const put=()=>{el.style.setProperty('--a',v.toFixed(2));bar.setAttribute('aria-valuenow',Math.round(v));
+   [[0,v],[v,100]].forEach(([a,b],i)=>{const w=(b-a)*el.offsetWidth/100;tags[i].style.left=(a+b)/2+'%';op(tags[i],seg(w,tags[i].offsetWidth+6,tags[i].offsetWidth+44))})};
+  const run=()=>{const d=to-v;v+=Math.abs(d)<.05?d:d*.24;put();id=v===to?0:requestAnimationFrame(run)};
+  const move=x=>{to=cl(x,0,100);if(!id)id=requestAnimationFrame(run)};
+  const at=e=>{const r=el.getBoundingClientRect();return(e.clientX-r.left)/r.width*100},grab=e=>{on=1;held=1;el.classList.add('held');el.setPointerCapture(e.pointerId)};
+  el.onpointerdown=e=>{if(e.button)return;x0=e.clientX;if(e.pointerType==='mouse'){grab(e);move(at(e))}else on=-1};
+  el.onpointermove=e=>{if(on<0&&Math.abs(e.clientX-x0)>5)grab(e);if(on>0)move(at(e))};
+  el.onpointerup=el.onpointercancel=()=>{on=0;el.classList.remove('held')};
+  bar.onkeydown=e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){e.preventDefault();held=1;move(to+d)}};
+  return{put,intro(a){if(held)return;v=to=a;put()}}};
+
  // ---- scenes. u is 0 when the stage locks, L when it lets go; before 0 it is arriving ----
  const P=.47;
- const S=$$('.sc').map(el=>{const s={el,k:el.dataset.k,L:+el.style.getPropertyValue('--len'),A:+el.dataset.a,inn:$('.in',el),hd:$('.hd',el),h:$('.od',el)||$('h2',el),sub:$('.hd p',el),card:$('.card',el),cap:$('.cap',el)};
-  s.main=$('.main',el)||s.card;s.ph=s.card.matches('.rail')?[...s.card.children]:[];s.c0=s.cap.textContent;s.it=[...s.main.children].filter(e=>!e.matches('.edge'));s.edge=$('.edge',el);s.od=$('.od>div',el);if(s.k==='seq'){s.reel=reel(s.main);s.rng=$('input',el);if(s.rng)s.rng.oninput=()=>{s.card.classList.add('hand');s.reel.to(s.rng.value/100);if(!mo)$('img',s.card).style.visibility='hidden'}}
-  s.R=[];for(let a=s.k==='hero'?.64:0,b=/hero|wipe|flow/.test(s.k)?P:s.A||1;a<=s.A+.001;a+=b)s.R.push(a);for(let j=1;j<s.ph.length;j++)s.R.push(s.A+j*P);return s});
+ const S=$$('.sc').map(el=>{const s={el,k:el.dataset.k,L:+el.style.getPropertyValue('--len'),A:+el.dataset.a,B:+el.dataset.b,inn:$('.in',el),hd:$('.hd',el),h:$('.od',el)||$('h2',el),sub:$('.hd p',el),card:$('.card',el),cap:$('.cap',el)};
+  s.main=$('.main',el)||s.card;s.ph=s.card.matches('.rail')?[...s.card.children]:[];s.m=Math.max(0,s.ph.indexOf(s.main));s.c0=s.cap.textContent;s.it=[...s.main.children].filter(e=>!e.matches('.edge'));s.edge=$('.edge',el);s.od=$('.od>div',el);if(s.k==='cmp')s.cmp=cmp(s.card);if(s.k==='seq'){s.reel=reel(s.main);s.rng=$('input',el);if(s.rng)s.rng.oninput=()=>{s.card.classList.add('hand');s.reel.to(s.rng.value/100);if(!mo)$('img',s.card).style.visibility='hidden'}}
+  s.R=[];for(let j=0;j<s.m;j++)s.R.push(j*P);for(let a=s.k==='hero'?.64:s.B,b=/hero|wipe|flow/.test(s.k)?P:s.A-s.B||1;a<=s.A+.001;a+=b)s.R.push(a);for(let j=1;j<s.ph.length-s.m;j++)s.R.push(s.A+j*P);return s});
  const dwell=x=>{const i=Math.floor(x+.0001);return i+es(x-i,.14,.86)};
  const fade=(s,p)=>op(s.cap,s.co*(1-es(Math.abs(p-Math.round(p)),.08,.4)));
  const say=(s,t)=>{if(s.txt!==t){s.txt=t;s.cap.textContent=t}};
@@ -258,8 +291,8 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
   tf(s.hd,`translateY(${k*V*.3}px) scale(${1+k*s.big})`);if(s.sub)op(s.sub,es(u,-.28,-.02));s.co=es(u,-.2,-.02);op(s.cap,s.co);
   tf(s.card,`perspective(1400px) translateY(${c*V*.36}px) rotateX(${c*42}deg) scale(${1-c*.26})`);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9);
   // with the scene standing still, the photos come in one by one, whole and centered
-  if(s.ph.length){const p=dwell(cl((u-s.A)/P,0,s.ph.length-1)),on=es(u,s.A-.34,s.A-.04);s.ph.forEach((c,j)=>{const d=cl(j-p,-2,2),a=Math.min(1,Math.abs(d)),v=(1-a*.6)*(j?on:1);tf(c,`translateX(calc(${(d*100).toFixed(2)}% + ${(d*W*.03).toFixed(1)}px)) scale(${1-a*.08})`);op(c,Math.max(.002,Math.abs(d)>1.9?0:v));c.style.pointerEvents=v<.2?'none':''});
-   s.rp=p;const n=Math.round(p);say(s,n?s.ph[n].dataset.c:s.c0);fade(s,p)}};
+  if(s.ph.length){const p=u<s.B?dwell(cl(u/P,0,s.m)):s.m+dwell(cl((u-s.A)/P,0,s.ph.length-1-s.m)),after=es(u,s.A-.34,s.A-.04),near=es(u,-.25,-.02);s.ph.forEach((c,j)=>{const d=cl(j-p,-2,2),a=Math.min(1,Math.abs(d)),v=(1-a*.6)*(j>s.m?after:j?near:1);tf(c,`translateX(calc(${(d*100).toFixed(2)}% + ${(d*W*.03).toFixed(1)}px)) scale(${1-a*.08})`);op(c,Math.max(.002,Math.abs(d)>1.9?0:v));c.style.pointerEvents=v<.2?'none':''});
+   s.rp=p;const n=Math.round(p);say(s,n===s.m?s.c0:s.ph[n].dataset.c);fade(s,p)}};
  const cut=(i,s)=>{const a=i?i*20+s:-30,b=i<4?(i+1)*20+s-.35:130;return `polygon(${a+5}% 0,${b+5}% 0,${b-5}% 100%,${a-5}% 100%)`};
  $$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));
  const F={
@@ -271,10 +304,11 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
     if(!j){tf(c,`translate(${s.dx*(1-t)}px,${s.dy*(1-t)-d*s.ch*.024}px) scale(${mix(s.cov,1,t)*(1-d*.045)})`);c.style.borderRadius=16*t+'px'}
     else tf(c,`translateY(${q*V*1.05-d*s.ch*.024}px) rotate(${q*(j%2?9:-9)}deg) scale(${1-d*.045})`)});
    const p=e.reduce((a,b)=>a+b,-1);say(s,s.it[Math.round(p)].dataset.c);s.co=es(u,.46,.62);fade(s,p);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9)},
-  wipe(s,u){arrive(s,u);const n=s.it.length-1,p=dwell(cl(u/P,0,n)),f=p%1,m=s.od.children.length;
-   s.it.forEach((g,j)=>{const v=cl(p-j+1);g.style.clipPath=j?`inset(0 ${(1-v)*100}% 0 0)`:'';g.style.visibility=!j||v>0?'':'hidden'});
-   op(s.edge,f>0.001&&f<.999?1:0);tf(s.edge,`translateX(${f*100}%)`);tf(s.od,`translateY(${-(p+Math.min(1,s.rp||0))*100/m}%)`)},
+  wipe(s,u){arrive(s,u);const n=s.it.length-1,p=dwell(cl((u-s.B)/P,0,n)),f=p%1,m=s.od.children.length;
+   s.it.forEach((g,j)=>{const v=cl(p-j+1);g.style.clipPath=j&&v>0?`inset(0 ${(1-v)*100}% 0 0)`:'';op(g,!j||v>0?1:.002)});
+   op(s.edge,f>0.001&&f<.999?1:0);tf(s.edge,`translateX(${f*100}%)`);tf(s.od,`translateY(${-(p+Math.min(s.m+1,s.rp||0))*100/m}%)`)},
   seq(s,u){arrive(s,u);const t=seg(u,.03,s.A-.03);s.reel.to(t);if(s.rng)s.rng.value=t*100},
+  cmp(s,u){arrive(s,u);s.cmp.intro(mix(100,50,es(u,-.5,0)))},
   flow(s,u){arrive(s,u);const p=dwell(cl(u/P,0,s.it.length-1));say(s,s.it[Math.round(p)].dataset.c);fade(s,p);
    s.it.forEach((c,j)=>{const d=j-p,a=Math.abs(d);tf(c,`perspective(1500px) translateX(${d*88}%) translateZ(${-a*170}px) rotateY(${cl(d,-1,1)*-34}deg)`);c.style.zIndex=9-Math.round(a*2);op(c,cl(2.1-a))})},
   glow(s,u){arrive(s,u);s.main.style.setProperty('--l',mix(-24,112,.32*es(u,-.6,-.02)+.68*es(u,.04,s.A-.03)))},
@@ -284,40 +318,56 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  const hills=$$('.hill').map(el=>({el,p:el.parentNode})),ups=$$('.job,.side li,#contact>:not(.hill):not(h2),#cv>h2,.words small').map(el=>({el})),big=$('#contact h2'),wp=$('.words p');
  wp.innerHTML=wp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('span',wp);
  const yOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
- let rest=[{y:0}];
+ let rest=[{y:0}],heads=[0],my=[];
  const measure=()=>{V=mo?$('.st').offsetHeight:innerHeight;W=H.clientWidth;S.forEach(s=>{s.y=yOf(s.el);s.big=cl((W-40)/s.h.offsetWidth-1,0,.85)});
   const s=S[0],c=s.card,w=c.offsetWidth,h=c.offsetHeight;let x=0,y=0;for(let e=c;e&&!e.matches('.st');e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}s.cov=Math.max(W/w,V/h)*1.002;s.ch=h;s.dx=W/2-x-w/2;s.dy=V/2-y-h/2;
   hills.forEach(h=>h.y=yOf(h.p));ups.forEach(u=>u.y=yOf(u.el));wp.y=yOf(wp);wp.h=wp.offsetHeight;big.y=yOf(big);
   const m=H.scrollHeight-innerHeight,cv=$('#cv'),cy=yOf(cv),ch=cv.offsetHeight-V,cn=Math.max(1,Math.ceil(ch/(V*.62)));
-  rest=[[0],...S.flatMap(s=>s.R.map(u=>[s.y+u*V,s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9)};
- const paint=()=>{if(!mo)return;const y=scrollY;
+  rest=[[0],...S.flatMap(s=>s.R.map(u=>[s.y+u*V,s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9);
+  heads=[0,...S.map(s=>s.y+s.R[0]*V),yOf($('#materials')),ch>V*.06?cy:cy+ch/2,m].map(y=>Math.min(m,Math.round(y))).sort((a,b)=>a-b);
+  zones.forEach(z=>z.y=yOf(z.el));my=mk.map(([id])=>id==='top'?0:yOf($('#'+id))+(id==='crimson'?V*.4:0))};
+ const mark=()=>{const y=scrollY+V*.5,k=scrollY<V*.4?0:my.findLastIndex(v=>v<=y);map.classList.toggle('on',scrollY>V*.3);
+  if(map.k!==k){map.k=k;ma.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+  const z=zones.findLast(z=>z.y<=y)||zones[0];if(map.z!==z){map.z=z;map.style.setProperty('--mi',z.el.style.getPropertyValue('--ink'));map.style.setProperty('--mb',z.el.style.getPropertyValue('--bg'))}};
+ const paint=()=>{mark();if(!mo)return;const y=scrollY;
   S.forEach(s=>{const u=(y-s.y)/V,live=u>-1.05&&u<s.L+1.05;if(live)F[s.k](s,u);else if(s.live&&s.reel)s.reel.rest();s.live=live});
   hills.forEach(h=>{const u=(y-h.y)/V;if(u>-1.1&&u<.1)tf(h.el,`scaleY(${1-es(u,-1,-.12)})`)});
   ups.forEach(e=>{const t=es(y+V-e.y,0,V*.13);if(t!==e.t){e.t=t;op(e.el,t);tf(e.el,`translateY(${(1-t)*70}px)`)}});
   {const t=seg(y+V*.86-wp.y,0,wp.h+V*.1)*ws.length;ws.forEach((w,i)=>{const o=(.16+.84*cl(t-i)).toFixed(2);if(w.o!==o)op(w,w.o=o)})}
   tf(big,`scaleX(${mix(.55,1,es(y+V-big.y,0,V*.5))})`);stop.classList.toggle('sm',y>V*.3)};
 
- // ---- one gesture, one step: however hard the wheel spins, the page glides to the next resting point and waits there ----
- let raf=0,lt=0,tw=null,next=0,last=0,ld=0,done=0;
+ // while the page rests, the next scene gets its layers and pictures ready, so nothing has to be prepared in the middle of a glide
+ let calm=0;const ahead=()=>{clearTimeout(calm);calm=setTimeout(()=>{if(raf||!mo)return;const s=S.find(s=>(scrollY-s.y)/V<=-1.05);if(!s||s.ready)return;s.ready=1;$$('img',s.el).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});F[s.k](s,-1.04)},90)};
+ // ---- two gears. Calm: one gesture, one picture, however hard the wheel spins. In a hurry (a third gesture while the page still moves,
+ // or a long fast spin): one gesture, one section, on a spring that keeps its speed when the target moves on ----
+ let raf=0,lt=0,tw=null,next=0,last=0,ld=0,done=0,vel=0,rush=0,fast=0,burst=0,t0=0,acc=0,fly=0;
  const lim=y=>cl(y,0,H.scrollHeight-innerHeight),at0=y=>scrollTo({top:y,behavior:'instant'}),ez=x=>ss(1-Math.pow(1-x,1.45));
- const tick=t=>{const d=cl(t-lt,1,40);lt=t;tw.r+=(tw.w-tw.r)*.14;tw.p=Math.min(1,tw.p+d/tw.ms*tw.r);at0(mix(tw.a,tw.b,ez(tw.p)));paint();
-  if(tw.p<1){raf=requestAnimationFrame(tick);return}raf=0;done=t;if(next){const n=next;next=0;step(n)}};
- const halt=()=>{cancelAnimationFrame(raf);raf=0;next=0};
- const glide=(y,ms)=>{cancelAnimationFrame(raf);const a=scrollY,b=lim(y);tw={a,b,p:0,r:1,w:1,ms:ms||560+430*Math.min(1.4,Math.abs(b-a)/V)};lt=performance.now();raf=requestAnimationFrame(tick)};
+ const tick=t=>{const d=cl(t-lt,1,40),o=tw.y;lt=t;let end;
+  if(tw.s){const x=o-tw.b,c=tw.v+tw.s*x,e=Math.exp(-tw.s*d);tw.y=tw.b+(x+c*d)*e;tw.v=(tw.v-tw.s*c*d)*e;end=Math.abs(tw.y-tw.b)<.7&&Math.abs(tw.v)<.03;if(end)tw.y=tw.b}
+  else{tw.r+=(tw.w-tw.r)*.14;tw.p=Math.min(1,tw.p+d/tw.ms*tw.r);tw.y=mix(tw.a,tw.b,ez(tw.p));end=tw.p>=1}
+  vel=(tw.y-o)/d;at0(tw.y);paint();
+  if(!end){raf=requestAnimationFrame(tick);return}raf=0;vel=0;done=t;ahead();if(next){const n=next;next=0;step(n)}};
+ const halt=()=>{cancelAnimationFrame(raf);raf=0;next=0;vel=0};
+ const glide=(y,ms)=>{cancelAnimationFrame(raf);const a=scrollY,b=lim(y);tw={a,b,y:a,p:0,r:1,w:1,ms:ms||560+430*Math.min(1.4,Math.abs(b-a)/V)};lt=performance.now();raf=requestAnimationFrame(tick)};
+ const chase=b=>{next=0;if(raf&&tw.s){tw.b=b;return}cancelAnimationFrame(raf);tw={a:scrollY,b,y:scrollY,v:vel,s:.0115};lt=performance.now();raf=requestAnimationFrame(tick)};
  const step=d=>{const y=scrollY,n=d>0?rest.find(r=>r.y>y+4):rest.findLast(r=>r.y<y-4);if(n)glide(n.y,d>0&&n.y-y>V*.4?n.ms:0)};
- const gesture=d=>{const n=performance.now(),fresh=n-last>150||d!==ld;last=n;ld=d;
+ const leap=d=>{const y=raf&&d*(tw.b-tw.a)>0?tw.b:scrollY,n=d>0?heads.find(h=>h>y+4):heads.findLast(h=>h<y-4);if(n===undefined)return;chase(n);map.classList.add('fly');clearTimeout(fly);fly=setTimeout(()=>map.classList.remove('fly'),1100)};
+ const gesture=(d,k=1)=>{const n=performance.now(),turn=d!==ld,fresh=turn||n-last>150;
+  if(turn||fresh&&!raf&&n-last>350)rush=fast=0;last=n;ld=d;if(fresh){rush=raf&&!turn?rush+1:1;burst=0;t0=n}burst+=k;
+  if(!fast&&(rush>2||burst>11&&(n-t0)/burst<55)){fast=1;acc=0;leap(d);return}
+  if(fast){acc+=k;if(fresh||acc>7){acc=0;leap(d)}return}
   if(raf){if(d*(tw.b-tw.a)<0){next=0;step(d)}else if(fresh){next=d;tw.w=2.1}}else if(fresh||n-done>240)step(d)};
  // touch and trackpad scroll freely; when they stop with a picture half in, it finishes coming in
  let hold=0;for(const [e,v] of [['touchstart',1],['touchend',0],['touchcancel',0]])addEventListener(e,()=>{hold=v;if(v)halt()},{passive:true});
  addEventListener('scrollend',()=>{if(raf||!mo||hold||box.open)return;const y=scrollY;if(!S.some(s=>y>s.y+V*(s.k==='hero'?.2:0)&&y<s.y+(s.L-.2)*V))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
- const go=y=>{halt();y=lim(y);if(Math.abs(y-scrollY)<V*1.5){glide(y);return}B.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease-out'})}};
+ const go=y=>{halt();y=lim(y);if(Math.abs(y-scrollY)<V*1.5){glide(y);return}B.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'})}};
  addEventListener('wheel',e=>{if(!mo||box.open||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  const w=e.wheelDeltaY,n=w?(w%120?0:-w):e.deltaMode===1?e.deltaY:0;if(!n){halt();return}
-  e.preventDefault();gesture(Math.sign(n))},{passive:false});
+  const w=e.wheelDeltaY,n=w?(w%120?0:-w/120):e.deltaMode===1?e.deltaY/3:0;if(!n){halt();return}
+  e.preventDefault();gesture(Math.sign(n),Math.abs(n))},{passive:false});
  addEventListener('keydown',e=>{if(!mo||small||box.open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
   const c=e.key,sp=c===' '&&!/BUTTON|^A$/.test(e.target.tagName),d={ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1}[c]||(sp?(e.shiftKey?-1:1):0);
-  if(d){e.preventDefault();gesture(d)}else if(c==='Home'||c==='End'){e.preventDefault();go(c==='Home'?0:1e9)}});
- addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();go(yOf(el)+(el.matches('.sc')?V*(el.id==='crimson'?.64:0):0))});
+  if(d){e.preventDefault();if(c[0]==='P')leap(d);else gesture(d)}else if(c==='Home'||c==='End'){e.preventDefault();go(c==='Home'?0:1e9)}});
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();go(el.id==='top'?0:yOf(el)+(el.matches('.sc')?V*(el.id==='crimson'?.64:0):0))});
  let ask=0;addEventListener('scroll',()=>{if(raf||ask)return;ask=requestAnimationFrame(()=>{ask=0;paint()})},{passive:true});
 
  // ---- load the next scenes before you reach them; clips run only while you see them ----
@@ -326,10 +376,10 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  const vs=$$('video'),run=v=>{if(mo&&v.vis){if(!v.src)v.src=small&&v.dataset.s||v.dataset.v;v.play().catch(()=>{})}else v.pause()};
  const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.vis=e.isIntersecting;run(e.target)}),{rootMargin:'12% 0px'});vs.forEach(v=>seen.observe(v));
 
- const wipeOff=()=>{[...S.flatMap(s=>[s.hd,s.sub,s.card,s.cap,s.inn,s.od,s.edge,s.open,s.main,...s.ph,...(s.k==='toon'?[]:s.it)]),...hills.map(h=>h.el),...ups.map(u=>(u.t=-1,u.el)),...ws.map(w=>(w.o=0,w)),big].forEach(e=>{if(e)for(const p of ['transform','opacity','visibility','clip-path','z-index','border-radius','--l','pointer-events'])e.style.removeProperty(p)});$$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));S.forEach(s=>{if(s.ph.length||s.k==='flow')say(s,s.c0)});S[0].txt='';say(S[0],S[0].it[0].dataset.c);$$('.rng input').forEach(r=>r.value=100)};
+ const wipeOff=()=>{[...S.flatMap(s=>[s.hd,s.sub,s.card,s.cap,s.inn,s.od,s.edge,s.open,s.main,...s.ph,...(s.k==='toon'||s.k==='cmp'?[]:s.it)]),...hills.map(h=>h.el),...ups.map(u=>(u.t=-1,u.el)),...ws.map(w=>(w.o=0,w)),big].forEach(e=>{if(e)for(const p of ['transform','opacity','visibility','clip-path','z-index','border-radius','--l','pointer-events'])e.style.removeProperty(p)});$$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));S.forEach(s=>{if(s.ph.length||s.k==='flow')say(s,s.c0);if(s.cmp)s.cmp.intro(50)});S[0].txt='';say(S[0],S[0].it[0].dataset.c);$$('.rng input').forEach(r=>r.value=100)};
  const set=()=>{const a=S.filter(s=>s.y<=scrollY+innerHeight/2).pop();H.classList.toggle('mo',mo);stop.textContent=mo?'Pause motion':'Play motion';stop.classList.toggle('off',!mo);
   if(!mo)wipeOff();measure();vs.forEach(run);if(a&&scrollY>9)at0(yOf(a.el)+0);paint()};
  stop.onclick=()=>{mo=!mo;mem(mo?'1':'0');halt();set()};
- set();const re=()=>{measure();paint()};addEventListener('resize',re);addEventListener('load',re);document.fonts.ready.then(re);
+ set();ahead();const re=()=>{measure();paint();S.forEach(s=>s.ready=0);ahead()};addEventListener('resize',re);addEventListener('load',re);document.fonts.ready.then(re);
 }
 </script></body></html>
