@@ -25,13 +25,16 @@ a{color:inherit}img,video{display:block;max-width:100%}:focus-visible{outline:3p
 .btn-lime{background:var(--lime);color:var(--ink)}.btn-lime:hover{background:#d9f65c}
 .btn-ghost{border:1.5px solid rgba(255,241,208,.5);color:var(--cream)}.btn-ghost:hover{border-color:var(--cream);background:rgba(255,241,208,.1)}
 .nav{display:flex;align-items:center;gap:18px;padding:14px 0}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:19px}
-.brand img{width:34px;height:34px;border-radius:50%}.nav ul{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 0 auto}
-.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:15px}.nav ul a:hover{color:var(--cream)}
+.brand img{width:34px;height:34px;border-radius:50%;flex:none}.nav ul{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 0 auto}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:15px}.nav ul a:hover{color:var(--cream)}.nav .btn+.btn{margin-left:-8px}
 .crumb{font-size:14px;color:var(--muted);padding:6px 0 18px}.crumb a{color:var(--muted)}.crumb a:hover{color:var(--cream)}
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px);padding-right:clamp(20px,3vw,48px);border-radius:28px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .media{position:relative;aspect-ratio:32/15;border-radius:18px;overflow:hidden;background:var(--ink)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.media video{opacity:0;transition:opacity .5s}.media.playing video{opacity:1}
-.pause{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px var(--text);cursor:pointer}
+.hit{position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hit::after{content:"View on Fab \2197";position:absolute;left:10px;bottom:10px;min-height:40px;padding:9px 14px;border-radius:999px;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px/22px var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
+@media (hover:hover){.media:hover .hit::after{opacity:1}}
+.pause{position:absolute;z-index:3;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px var(--text);cursor:pointer}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.025em;margin-bottom:18px}
 .short{color:var(--muted);margin:14px 0}.meta{margin-top:14px;font-size:14px;color:var(--muted)}
@@ -53,7 +56,7 @@ details p{color:var(--muted);margin-top:10px;max-width:70ch}
 .hire h2{margin:0}.hire p{max-width:40ch;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:48px;padding:20px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .foot a{color:var(--muted);margin-left:16px}.foot a:hover{color:var(--cream)}
-@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}.hero{grid-template-columns:1fr;padding:12px 12px 22px}.hero>div:last-child{padding:0 8px}.cols{grid-template-columns:1fr}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.foot a{margin:0 16px 0 0}}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}.nav .btn+.btn{margin-left:-8px}.hero{grid-template-columns:1fr;padding:12px 12px 22px}.hero>div:last-child{padding:0 8px}.cols{grid-template-columns:1fr}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.foot a{margin:0 16px 0 0}}@media(max-width:480px){.nav{gap:10px}.nav .btn{padding:0 13px;min-height:40px;font-size:15px}.nav .btn+.btn{margin-left:-2px}}@media(max-width:350px){.nav .brand{font-size:0;gap:0}}
 
 .art{max-width:760px;margin:0 auto}.art h1{margin:6px 0 16px}.kick{color:var(--lime);font:600 14px var(--text);letter-spacing:.06em;text-transform:uppercase}
 .ans{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--cream)}.by{color:var(--muted);font-size:14px;margin:14px 0 22px}
@@ -82,14 +85,14 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border
 @media(max-width:860px){.rel{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.cta .b{width:100%}.cta .btn{flex:1 1 auto}}
 </style><script data-goatcounter="https://rafasc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
 <body><div class="wrap">
-<header class="nav"><a class="brand" href="../../"><img src="../../v2/media/logo.webp" alt="" width="34" height="34">RafaSC</a><ul><li><a href="../../#materials">Materials</a></li><li><a href="../../guides/">Guides</a></li><li><a href="../../#work">Work</a></li></ul><a class="btn btn-ghost" href="../../go/web-guia/fiverr/">Hire me</a></header>
+<header class="nav"><a class="brand" href="../../"><img src="../../v2/media/logo.webp" alt="" width="34" height="34">RafaSC</a><ul><li><a href="../../#materials">Materials</a></li><li><a href="../../guides/">Guides</a></li><li><a href="../../#work">Work</a></li></ul><a class="btn btn-ghost" href="../../portfolio/">Portfolio</a><a class="btn btn-ghost" href="../../go/web-guia/fiverr/">Hire me</a></header>
 <main><article class="art">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../../">RafaSC</a> › <a href="../">Guides</a> › Best Toon Shader for Unreal Engine 5 (2026 Comparison)</nav>
 <p class="kick">Comparison · Updated November 2026</p>
 <h1>Best Toon Shader for Unreal Engine 5 (2026 Comparison)</h1>
 <p class="ans">In 2026 there are four real ways to get a toon look in Unreal Engine 5: the built-in Substrate toon shading added in 5.8, a post-process pack that restyles any scene without touching materials, the free Lite version of a pack, and free community shaders from itch.io. Each solves a different problem. This page compares them honestly.</p>
 <p class="by">By <a href="../../#about">RafaSC</a>, 3D and technical artist · Updated <time datetime="2026-11-18">November 18, 2026</time> · 8 min read</p>
-<div class="media" id="m" data-base="../../v2/media/" data-clip="toonstudio" data-m="1"><img src="../../v2/media/toonstudio.webp" srcset="../../v2/media/toonstudio_m.webp 960w, ../../v2/media/toonstudio.webp 1600w" sizes="(max-width:860px) 92vw, 760px" alt="A tea house switching between 13 toon styles in Unreal Engine 5" width="1600" height="750" fetchpriority="high"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="pause" id="pz" type="button" hidden>Pause video</button></div>
+<div class="media" id="m" data-base="../../v2/media/" data-clip="toonstudio" data-m="1"><img src="../../v2/media/toonstudio.webp" srcset="../../v2/media/toonstudio_m.webp 960w, ../../v2/media/toonstudio.webp 1600w" sizes="(max-width:860px) 92vw, 760px" alt="A tea house switching between 13 toon styles in Unreal Engine 5" width="1600" height="750" fetchpriority="high"><video muted playsinline loop preload="none" aria-hidden="true"></video><a class="hit" href="../../go/web-imagen/toon_studio/" tabindex="-1" aria-hidden="true"></a><button class="pause" id="pz" type="button" hidden>Pause video</button></div>
 <p class="note">I make and sell Custom Toon Shaders Studio, one of the options below. Read this knowing that. The information about the built-in shader comes from Epic's release notes and third-party write-ups, not from my own production tests of that specific feature.</p>
 
 <h2 id="what-makes-a-good-toon-shader">What makes a good toon shader?</h2>
@@ -190,10 +193,11 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width: 860px)').matches;
 const c=navigator.connection||{},ahorro=c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'');
 const base=m.dataset.base+m.dataset.clip+(small&&m.dataset.m?'_m':'');const src=base+'.mp4';
-if(reduce||ahorro){v.controls=true;v.src=src;v.poster=base+'.webp';m.classList.add('playing');return;}
-let manual=false;b.hidden=false;
-b.addEventListener('click',()=>{manual=true;if(v.paused){v.play();b.textContent='Pause video';}else{v.pause();b.textContent='Play video';}});
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.src)v.src=src;if(!manual)v.play().then(()=>m.classList.add('playing')).catch(()=>{});}else v.pause();}),{threshold:.4}).observe(m);})();
+let manual=reduce||ahorro;b.hidden=false;b.textContent=manual?'Play video':'Pause video';
+v.addEventListener('play',()=>{b.textContent='Pause video'});v.addEventListener('pause',()=>{b.textContent='Play video'});
+const pon=()=>{if(!v.src)v.src=src;v.play().then(()=>m.classList.add('playing')).catch(()=>{});};
+b.addEventListener('click',()=>{manual=true;v.paused?pon():v.pause();});
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)v.pause();else if(!manual)pon();}),{threshold:.4}).observe(m);})();
 </script><script>
 document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');
 f.className='yt';f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
