@@ -34,11 +34,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* where you are, and a way to jump */
 #map{position:fixed;z-index:8;right:8px;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;color:var(--mi,#ffe8cc)}#map.on{opacity:1;visibility:visible}
-#map::before{content:"";position:absolute;right:0;top:-8px;bottom:-8px;width:40px;border-radius:8px;background:var(--mb,#2b0f0c);transition:width .28s cubic-bezier(.2,.8,.3,1)}#map:is(:hover,.fly,:focus-within)::before{width:236px}
+#map::before{content:"";position:absolute;right:0;top:-8px;bottom:-8px;width:40px;border-radius:8px;background:var(--mb,#2b0f0c);transition:width .28s cubic-bezier(.2,.8,.3,1)}#map:is(:hover,:focus-within)::before{width:236px}
 #map a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:40px;height:34px;padding-right:6px}
 #map i{width:12px;height:3px;border-radius:2px;background:currentColor;opacity:.6;transition:width .25s,opacity .25s}#map a:hover i{width:20px;opacity:1}#map [aria-current] i{width:28px;opacity:1}
 #map b{position:absolute;right:100%;white-space:nowrap;padding:4px 8px;font-size:16px;line-height:1.35;font-weight:550;opacity:0;visibility:hidden;transform:translateX(10px);transition:opacity .25s,transform .25s,visibility .25s}#map [aria-current] b{font-weight:750}
-#map:hover b,#map.fly b,#map:focus-within b{opacity:1;visibility:visible;transform:none}
+#map.fly [aria-current] b{background:var(--mb,#2b0f0c);border-radius:8px 0 0 8px}#map:hover b,#map.fly [aria-current] b,#map:focus-within b{opacity:1;visibility:visible;transform:none}
 
 /* a scene: the stage stays put while the wheel moves what is on it */
 main,footer{overflow-x:clip}
@@ -70,7 +70,10 @@ html:not(.mo) :is(.deck,.flow,.wipe,.rail)>*{aspect-ratio:16/9;border-radius:10p
 .mo .rail>*{height:100%}
 .mo :is(.deck,.flow)>*,.mo .rail>.z{height:100%;box-shadow:0 24px 60px -18px #0009}
 .mo :is(.card,.hd,.deck>*,.flow>*,.rail>*,.wipe>img){will-change:transform}
-.mo .seq>img{visibility:hidden}
+.mo .seq>img{visibility:hidden}.mo .seq.end>img{visibility:visible;z-index:1}
+dialog{touch-action:pinch-zoom}
+/* the finger is read by the page itself, so nothing else moves it at the same time */
+.mo{touch-action:pan-x pinch-zoom;overscroll-behavior-y:none}
 .mo .od{display:block;height:1.14em;line-height:1.14;overflow:hidden}.od b{display:block;height:1.14em;font-weight:inherit;white-space:nowrap}
 .mo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mo .edge{display:block;border-left:3px solid #fff;opacity:0;z-index:9;border-radius:0!important;pointer-events:none}
@@ -240,6 +243,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(x,a,b)=>cl((x-a)/(b-a)),ss=x=>x*x*(3-2*x),es=(x,a,b)=>ss(seg(x,a,b)),mix=(a,b,t)=>a+(b-a)*t;
  const tf=(e,s)=>{e.style.transform=s},op=(e,o)=>{e.style.opacity=o};
  const mem=v=>{try{return v===undefined?localStorage.motion:localStorage.motion=v}catch{}};if(location.hash==='#motion')mem('1');
+ const tc=matchMedia('(pointer:coarse)').matches;
  let mo=mem()?mem()==='1':location.hash==='#motion'||!matchMedia('(prefers-reduced-motion:reduce)').matches,V=0,W=0;
 
  $('#idx').innerHTML=[['crimson','iglesia1','Crimson Tale'],['castle','ruina1','Modular kits'],['house','casa1','Stylized worlds'],['cemetery','cem3','Light and mood'],['materials','agua1','Procedural materials'],['strongbox','caja_poster','Game-ready props']]
@@ -259,7 +263,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  // ---- frame by frame scenes: only the frames near the current one stay decoded ----
  const N=90,reel=el=>{
   const c=$('canvas',el),x=c.getContext('2d'),bl=[],bm=new Map,now=new Set;let want=0,drawn=-1,on=0;
-  const draw=()=>{let b=-1;bm.forEach((_,i)=>{if(b<0||Math.abs(i-want)<Math.abs(b-want))b=i});if(b<0||b===drawn)return;const m=bm.get(b);if(c.width!==m.width){c.width=m.width;c.height=m.height}x.drawImage(m,0,0);drawn=b};
+  const draw=()=>{let b=-1;bm.forEach((_,i)=>{if(b<0||Math.abs(i-want)<Math.abs(b-want))b=i});if(b<0||b===drawn){end();return}const m=bm.get(b);if(c.width!==m.width){c.width=m.width;c.height=m.height}x.drawImage(m,0,0);drawn=b;end()},end=()=>el.classList.toggle('end',want>N-4&&drawn<N-9);
   const fill=()=>{bm.forEach((m,i)=>{if(Math.abs(i-want)>18&&i!==drawn){m.close();bm.delete(i)}});
    for(let d=0;d<13&&now.size<5;d++)for(const i of [want+d,want-d]){if(i<0||i>=N||!bl[i]||bm.has(i)||now.has(i)||now.size>4)continue;now.add(i);createImageBitmap(bl[i]).then(m=>{now.delete(i);bm.set(i,m);draw();fill()},()=>now.delete(i))}};
   const load=async()=>{if(on)return;on=1;const st=small?3:1,q=[...Array(N).keys()].filter(i=>i%st===0||i===N-1).sort((a,b)=>(a%9>0)-(b%9>0)||a-b);
@@ -283,103 +287,172 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  const P=.47;
  const S=$$('.sc').map(el=>{const s={el,k:el.dataset.k,L:+el.style.getPropertyValue('--len'),A:+el.dataset.a,B:+el.dataset.b,inn:$('.in',el),hd:$('.hd',el),h:$('.od',el)||$('h2',el),sub:$('.hd p',el),card:$('.card',el),cap:$('.cap',el)};
   s.main=$('.main',el)||s.card;s.ph=s.card.matches('.rail')?[...s.card.children]:[];s.m=Math.max(0,s.ph.indexOf(s.main));s.c0=s.cap.textContent;s.it=[...s.main.children].filter(e=>!e.matches('.edge'));s.edge=$('.edge',el);s.od=$('.od>div',el);if(s.k==='cmp')s.cmp=cmp(s.card);if(s.k==='seq'){s.reel=reel(s.main);s.rng=$('input',el);if(s.rng)s.rng.oninput=()=>{s.card.classList.add('hand');s.reel.to(s.rng.value/100);if(!mo)$('img',s.card).style.visibility='hidden'}}
-  s.R=[];for(let j=0;j<s.m;j++)s.R.push(j*P);for(let a=s.k==='hero'?.64:s.B,b=/hero|wipe|flow/.test(s.k)?P:s.A-s.B||1;a<=s.A+.001;a+=b)s.R.push(a);for(let j=1;j<s.ph.length-s.m;j++)s.R.push(s.A+j*P);return s});
+  s.R=[];for(let j=0;j<s.m;j++)s.R.push(j*P);for(let a=s.k==='hero'?.64:s.B,b=/hero|wipe|flow/.test(s.k)?P:s.A-s.B||1;a<=s.A+.001;a+=b)s.R.push(a);for(let j=1;j<s.ph.length-s.m;j++)s.R.push(s.A+j*P);s.R0=s.R[0];s.M=/seq|glow|toon/.test(s.k)?s.A:s.R0;return s});
+ // u: where the scene is (below 0 it arrives, above L it leaves). While the page flies from section to section each scene holds one picture
+ const U=(s,y)=>(y-s.y)/V,Y=(s,u)=>s.y+V*u;
  const dwell=x=>{const i=Math.floor(x+.0001);return i+es(x-i,.14,.86)};
  const fade=(s,p)=>op(s.cap,s.co*(1-es(Math.abs(p-Math.round(p)),.08,.4)));
  const say=(s,t)=>{if(s.txt!==t){s.txt=t;s.cap.textContent=t}};
- const arrive=(s,u)=>{const k=1-es(u,-.66,-.02),c=1-es(u,-.88,-.02),o=es(u,s.L+.22,s.L+.95);
+ const arrive=(s,u,q)=>{const k=1-es(u,-.66,-.02),c=1-es(u,-.88,-.02),o=es(u,s.L+.22,s.L+.95);
   tf(s.hd,`translateY(${k*V*.3}px) scale(${1+k*s.big})`);if(s.sub)op(s.sub,es(u,-.28,-.02));s.co=es(u,-.2,-.02);op(s.cap,s.co);
   tf(s.card,`perspective(1400px) translateY(${c*V*.36}px) rotateX(${c*42}deg) scale(${1-c*.26})`);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9);
   // with the scene standing still, the photos come in one by one, whole and centered
-  if(s.ph.length){const p=u<s.B?dwell(cl(u/P,0,s.m)):s.m+dwell(cl((u-s.A)/P,0,s.ph.length-1-s.m)),after=es(u,s.A-.34,s.A-.04),near=es(u,-.25,-.02);s.ph.forEach((c,j)=>{const d=cl(j-p,-2,2),a=Math.min(1,Math.abs(d)),v=(1-a*.6)*(j>s.m?after:j?near:1);tf(c,`translateX(calc(${(d*100).toFixed(2)}% + ${(d*W*.03).toFixed(1)}px)) scale(${1-a*.08})`);op(c,Math.max(.002,Math.abs(d)>1.9?0:v));c.style.pointerEvents=v<.2?'none':''});
+  if(s.ph.length){const p=q<s.B?dwell(cl(q/P,0,s.m)):s.m+dwell(cl((q-s.A)/P,0,s.ph.length-1-s.m)),after=es(q,s.A-.34,s.A-.04),near=es(u,-.25,-.02);s.ph.forEach((c,j)=>{const d=cl(j-p,-2,2),a=Math.min(1,Math.abs(d)),v=(1-a*.6)*(j>s.m?after:j?near:1);tf(c,`translateX(calc(${(d*100).toFixed(2)}% + ${(d*W*.03).toFixed(1)}px)) scale(${1-a*.08})`);op(c,Math.max(.002,Math.abs(d)>1.9?0:v));c.style.pointerEvents=v<.2?'none':''});
    s.rp=p;const n=Math.round(p);say(s,n===s.m?s.c0:s.ph[n].dataset.c);fade(s,p)}};
  const cut=(i,s)=>{const a=i?i*20+s:-30,b=i<4?(i+1)*20+s-.35:130;return `polygon(${a+5}% 0,${b+5}% 0,${b-5}% 100%,${a-5}% 100%)`};
  $$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));
  const F={
-  hero(s,u){ // the opening shrinks into a picture, then the next ones land on top of it like cards
-   const t=es(u,.02,.6),a=es(u,0,.26),k=1-es(u,.4,.62),o=es(u,s.L+.22,s.L+.95),e=s.it.map((_,j)=>j?es(u,.64+(j-1)*P+.05,.64+j*P-.03):1);
+  hero(s,u,q){ // the opening shrinks into a picture, then the next ones land on top of it like cards
+   const t=es(u,.02,.6),a=es(u,0,.26),k=1-es(u,.4,.62),o=es(u,s.L+.22,s.L+.95),w=q===u?u:mix(.64,q,es(u,.3,.62)),e=s.it.map((_,j)=>j?es(w,.64+(j-1)*P+.05,.64+j*P-.03):1);
    op(s.open,1-a);tf(s.open,`translateY(${-a*V*.16}px)`);s.open.style.visibility=a<1?'':'hidden';
    op(s.hd,1-k);tf(s.hd,`translateY(${k*V*.2}px) scale(${1+k*.5})`);
    s.it.forEach((c,j)=>{let d=0;for(let n=j+1;n<e.length;n++)d+=e[n];const q=1-e[j];
     if(!j){tf(c,`translate(${s.dx*(1-t)}px,${s.dy*(1-t)-d*s.ch*.024}px) scale(${mix(s.cov,1,t)*(1-d*.045)})`);c.style.borderRadius=16*t+'px'}
     else tf(c,`translateY(${q*V*1.05-d*s.ch*.024}px) rotate(${q*(j%2?9:-9)}deg) scale(${1-d*.045})`)});
    const p=e.reduce((a,b)=>a+b,-1);say(s,s.it[Math.round(p)].dataset.c);s.co=es(u,.46,.62);fade(s,p);tf(s.inn,`scale(${1-o*.12})`);op(s.inn,1-o*.9)},
-  wipe(s,u){arrive(s,u);const n=s.it.length-1,p=dwell(cl((u-s.B)/P,0,n)),f=p%1,m=s.od.children.length;
+  wipe(s,u,q){arrive(s,u,q);const n=s.it.length-1,p=dwell(cl((q-s.B)/P,0,n)),f=p%1,m=s.od.children.length;
    s.it.forEach((g,j)=>{const v=cl(p-j+1);g.style.clipPath=j&&v>0?`inset(0 ${(1-v)*100}% 0 0)`:'';op(g,!j||v>0?1:.002)});
    op(s.edge,f>0.001&&f<.999?1:0);tf(s.edge,`translateX(${f*100}%)`);tf(s.od,`translateY(${-(p+Math.min(s.m+1,s.rp||0))*100/m}%)`)},
-  seq(s,u){arrive(s,u);const t=seg(u,.03,s.A-.03);s.reel.to(t);if(s.rng)s.rng.value=t*100},
-  cmp(s,u){arrive(s,u);s.cmp.intro(mix(100,50,es(u,-.5,0)))},
-  flow(s,u){arrive(s,u);const p=dwell(cl(u/P,0,s.it.length-1));say(s,s.it[Math.round(p)].dataset.c);fade(s,p);
+  seq(s,u,q){arrive(s,u,q);const t=seg(q,.03,s.A-.03);s.reel.to(t);if(s.rng)s.rng.value=t*100},
+  cmp(s,u,q){arrive(s,u,q);s.cmp.intro(mix(100,50,es(u,-.5,0)))},
+  flow(s,u,q){arrive(s,u,q);const p=dwell(cl(q/P,0,s.it.length-1));say(s,s.it[Math.round(p)].dataset.c);fade(s,p);
    s.it.forEach((c,j)=>{const d=j-p,a=Math.abs(d);tf(c,`perspective(1500px) translateX(${d*88}%) translateZ(${-a*170}px) rotateY(${cl(d,-1,1)*-34}deg)`);c.style.zIndex=9-Math.round(a*2);op(c,cl(2.1-a))})},
-  glow(s,u){arrive(s,u);s.main.style.setProperty('--l',mix(-24,112,.32*es(u,-.6,-.02)+.68*es(u,.04,s.A-.03)))},
-  toon(s,u){arrive(s,u);const t=es(u,0,s.A-.03);s.it.forEach((g,i)=>g.style.clipPath=cut(i,92*(1-t)))}
+  glow(s,u,q){arrive(s,u,q);s.main.style.setProperty('--l',mix(-24,112,.32*es(u,-.6,-.02)+.68*es(q,.04,s.A-.03)))},
+  toon(s,u,q){arrive(s,u,q);const t=es(q,0,s.A-.03);s.it.forEach((g,i)=>g.style.clipPath=cut(i,92*(1-t)))}
  };
  S[0].open=$('.open');
  const hills=$$('.hill').map(el=>({el,p:el.parentNode})),ups=$$('.job,.side li,#contact>:not(.hill):not(h2),#cv>h2,.words small').map(el=>({el})),big=$('#contact h2'),wp=$('.words p');
  wp.innerHTML=wp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('span',wp);
  const yOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
- let rest=[{y:0}],heads=[0],my=[];
+ let rest=[{y:0}],bigs=[],my=[];
+ // the page without the stretches where a scene stands still: one section, one screen. Fast travel happens here
+ const vq=y=>S.reduce((q,s)=>q-(y>=s.b?s.b-s.a:y>s.a?y-s.a:0),y),rq=q=>{let y=q;for(const s of S){if(y<=s.a+.01)break;y+=s.b-s.a}return y};
  const measure=()=>{V=mo?$('.st').offsetHeight:innerHeight;W=H.clientWidth;S.forEach(s=>{s.y=yOf(s.el);s.big=cl((W-40)/s.h.offsetWidth-1,0,.85)});
   const s=S[0],c=s.card,w=c.offsetWidth,h=c.offsetHeight;let x=0,y=0;for(let e=c;e&&!e.matches('.st');e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}s.cov=Math.max(W/w,V/h)*1.002;s.ch=h;s.dx=W/2-x-w/2;s.dy=V/2-y-h/2;
   hills.forEach(h=>h.y=yOf(h.p));ups.forEach(u=>u.y=yOf(u.el));wp.y=yOf(wp);wp.h=wp.offsetHeight;big.y=yOf(big);
   const m=H.scrollHeight-innerHeight,cv=$('#cv'),cy=yOf(cv),ch=cv.offsetHeight-V,cn=Math.max(1,Math.ceil(ch/(V*.62)));
-  rest=[[0],...S.flatMap(s=>s.R.map(u=>[s.y+u*V,s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9);
-  heads=[0,...S.map(s=>s.y+s.R[0]*V),yOf($('#materials')),ch>V*.06?cy:cy+ch/2,m].map(y=>Math.min(m,Math.round(y))).sort((a,b)=>a-b);
+  S.forEach(s=>{s.a=Y(s,s.R0);s.b=Y(s,s.L)});
+  rest=[[0],...S.flatMap(s=>s.R.map(u=>[Y(s,u),s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9);
+  bigs=[{q:0},...S.map(s=>({s,q:vq(s.a)})),...[yOf($('#materials')),ch>V*.06?cy:cy+ch/2,m].map(y=>({q:vq(Math.min(m,Math.round(y)))}))].sort((a,b)=>a.q-b.q);
   zones.forEach(z=>z.y=yOf(z.el));my=mk.map(([id])=>id==='top'?0:yOf($('#'+id))+(id==='crimson'?V*.4:0))};
  const mark=()=>{const y=scrollY+V*.5,k=scrollY<V*.4?0:my.findLastIndex(v=>v<=y);map.classList.toggle('on',scrollY>V*.3);
   if(map.k!==k){map.k=k;ma.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
   const z=zones.findLast(z=>z.y<=y)||zones[0];if(map.z!==z){map.z=z;map.style.setProperty('--mi',z.el.style.getPropertyValue('--ink'));map.style.setProperty('--mb',z.el.style.getPropertyValue('--bg'))}};
  const paint=()=>{mark();if(!mo)return;const y=scrollY;
-  S.forEach(s=>{const u=(y-s.y)/V,live=u>-1.05&&u<s.L+1.05;if(live)F[s.k](s,u);else if(s.live&&s.reel)s.reel.rest();s.live=live});
+  S.forEach(s=>{const u=U(s,y),live=u>-1.05&&u<s.L+1.05;if(live)F[s.k](s,u,s.hold===undefined?u:s.hold);else if(s.live&&s.reel)s.reel.rest();s.live=live});
   hills.forEach(h=>{const u=(y-h.y)/V;if(u>-1.1&&u<.1)tf(h.el,`scaleY(${1-es(u,-1,-.12)})`)});
   ups.forEach(e=>{const t=es(y+V-e.y,0,V*.13);if(t!==e.t){e.t=t;op(e.el,t);tf(e.el,`translateY(${(1-t)*70}px)`)}});
   {const t=seg(y+V*.86-wp.y,0,wp.h+V*.1)*ws.length;ws.forEach((w,i)=>{const o=(.16+.84*cl(t-i)).toFixed(2);if(w.o!==o)op(w,w.o=o)})}
   tf(big,`scaleX(${mix(.55,1,es(y+V-big.y,0,V*.5))})`);stop.classList.toggle('sm',y>V*.3)};
 
- // while the page rests, the next scene gets its layers and pictures ready, so nothing has to be prepared in the middle of a glide
- let calm=0;const ahead=()=>{clearTimeout(calm);calm=setTimeout(()=>{if(raf||!mo)return;const s=S.find(s=>(scrollY-s.y)/V<=-1.05);if(!s||s.ready)return;s.ready=1;$$('img',s.el).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});F[s.k](s,-1.04)},90)};
- // ---- two gears. Calm: one gesture, one picture, however hard the wheel spins. In a hurry (a third gesture while the page still moves,
- // or a long fast spin): one gesture, one section, on a spring that keeps its speed when the target moves on ----
- let raf=0,lt=0,tw=null,next=0,last=0,ld=0,done=0,vel=0,rush=0,fast=0,burst=0,t0=0,acc=0,fly=0;
+ // while the page rests, scenes you have not seen are drawn once, invisibly, so the browser has their pictures and effects ready
+ // and nothing stutters the first time you pass. A computer prepares all of them; a phone only the next one
+ const nap=ms=>new Promise(r=>setTimeout(r,ms)),two=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),busy=()=>raf||T||!mo||document.hidden||box.open;
+ let calm=0,warm=null,job=0;const draw1=async s=>{if(s.ready||warm)return;warm=s;const pics=$$('img',s.el);pics.forEach(i=>i.loading='eager');await Promise.race([Promise.all(pics.map(i=>i.decode().catch(()=>{}))),nap(4000)]);
+  if(busy()){warm=null;return}
+  const y=scrollY,u=U(s,y),st=$('.st',s.el);
+  if(u>-1.05&&u<s.L+1.05){if(s.k==='hero'&&u<.02){const f=s.it.slice(1);f.forEach(e=>{tf(e,'none');op(e,.005)});op(s.hd,.005);await two();f.forEach(e=>op(e,1));if(!busy()){F.hero(s,.03,.03);await two()}if(!busy())F.hero(s,u,u);s.ready=1}else s.ready=u>=0}
+  else{st.style.cssText=`opacity:.005;pointer-events:none;transform:translateY(${y-(y<s.y?s.y:s.y+s.L*V)}px)`;
+   s.ready=1;for(const q of [-.86,-.7,-.3,s.R0,s.L]){F[s.k](s,q,q);await two();if(busy()){s.ready=q===s.L;break}}
+   st.style.cssText='';const e=U(s,scrollY)<0?-1.04:s.L+1.04;F[s.k](s,e,e);if(s.reel)s.reel.rest()}
+  warm=null;paint()};
+ const ahead=()=>{clearTimeout(calm);calm=setTimeout(async()=>{const me=++job;if(busy())return;for(const s of tc?[S[0],...S.filter(s=>(scrollY-s.y)/V<=-1.05).slice(0,3)]:[S[0],...S.filter(s=>s.y>scrollY),...S]){if(!s||s.ready)continue;while(warm)await nap(30);if(me!==job||busy())return;await draw1(s);await nap(40);if(me!==job||busy())return}},120)};
+ // ---- moving the page. Calm: one gesture, one picture. In a hurry: straight from section to section, the pictures in between never show ----
+ let raf=0,lt=0,tw=null,next=0,done=0,vel=0,nt=0;
  const lim=y=>cl(y,0,H.scrollHeight-innerHeight),at0=y=>scrollTo({top:y,behavior:'instant'}),ez=x=>ss(1-Math.pow(1-x,1.45));
- const tick=t=>{const d=cl(t-lt,1,40),o=tw.y;lt=t;let end;
-  if(tw.s){const x=o-tw.b,c=tw.v+tw.s*x,e=Math.exp(-tw.s*d);tw.y=tw.b+(x+c*d)*e;tw.v=(tw.v-tw.s*c*d)*e;end=Math.abs(tw.y-tw.b)<.7&&Math.abs(tw.v)<.03;if(end)tw.y=tw.b}
-  else{tw.r+=(tw.w-tw.r)*.14;tw.p=Math.min(1,tw.p+d/tw.ms*tw.r);tw.y=mix(tw.a,tw.b,ez(tw.p));end=tw.p>=1}
-  vel=(tw.y-o)/d;at0(tw.y);paint();
-  if(!end){raf=requestAnimationFrame(tick);return}raf=0;vel=0;done=t;ahead();if(next){const n=next;next=0;step(n)}};
- const halt=()=>{cancelAnimationFrame(raf);raf=0;next=0;vel=0};
- const glide=(y,ms)=>{cancelAnimationFrame(raf);const a=scrollY,b=lim(y);tw={a,b,y:a,p:0,r:1,w:1,ms:ms||560+430*Math.min(1.4,Math.abs(b-a)/V)};lt=performance.now();raf=requestAnimationFrame(tick)};
- const chase=b=>{next=0;if(raf&&tw.s){tw.b=b;return}cancelAnimationFrame(raf);tw={a:scrollY,b,y:scrollY,v:vel,s:.0115};lt=performance.now();raf=requestAnimationFrame(tick)};
+ const free=()=>{S.forEach(s=>s.hold=undefined);H.classList.remove('fly')};
+ const land=()=>{cancelAnimationFrame(raf);const g=tw.g,y=g.s?Y(g.s,g.s.to):rq(g.q);at0(lim(Math.round(y)));free();paint();raf=0;vel=0;done=performance.now();ahead()};
+ const halt=()=>{cancelAnimationFrame(raf);if(raf&&tw.g)land();raf=0;next=0;vel=0};
+ const tick=t=>{const d=cl(t-lt,1,34);lt=t;
+  if(tw.g){const x=tw.q-tw.g.q,c=tw.v+tw.s*x,e=Math.exp(-tw.s*d),k=1-Math.exp(-d/85);tw.q=tw.g.q+(x+c*d)*e;tw.v=(tw.v-tw.s*c*d)*e;
+   S.forEach(s=>{if(s.hold!==s.to)s.hold=Math.abs(s.to-s.hold)<.004?s.to:mix(s.hold,s.to,k)});
+   if(Math.abs(tw.q-tw.g.q)<.8&&Math.abs(tw.v)<.03&&S.every(s=>s.hold===s.to)){land();return}
+   at0(rq(tw.q));paint();raf=requestAnimationFrame(tick);return}
+  const o=tw.y;tw.r+=(tw.w-tw.r)*.14;
+  if(tw.v!==undefined){const k=.0098*tw.r,x=tw.y-tw.b,c=tw.v+k*x,e=Math.exp(-k*d);tw.y=tw.b+(x+c*d)*e;tw.v=(tw.v-k*c*d)*e;if(Math.abs(tw.y-tw.b)<.6&&Math.abs(tw.v)<.03){tw.y=tw.b;tw.p=1}}else{tw.p=Math.min(1,tw.p+d/tw.ms*tw.r);tw.y=mix(tw.a,tw.b,ez(tw.p))}vel=(tw.y-o)/d;at0(tw.y);paint();
+  if(tw.p<1){raf=requestAnimationFrame(tick);return}raf=0;vel=0;done=performance.now();ahead();if(next){const n=next;next=0;step(n)}};
+ const glide=(y,ms,v)=>{cancelAnimationFrame(raf);const a=scrollY,b=lim(y);tw={a,b,y:a,p:0,r:1,w:1,t:performance.now(),v:v===undefined?v:Math.sign(b-a)*cl(v*Math.sign(b-a),0,.0098*Math.abs(b-a)),ms:ms||560+430*Math.min(1.4,Math.abs(b-a)/V)};lt=performance.now();raf=requestAnimationFrame(tick)};
  const step=d=>{const y=scrollY,n=d>0?rest.find(r=>r.y>y+4):rest.findLast(r=>r.y<y-4);if(n)glide(n.y,d>0&&n.y-y>V*.4?n.ms:0)};
- const leap=d=>{const y=raf&&d*(tw.b-tw.a)>0?tw.b:scrollY,n=d>0?heads.find(h=>h>y+4):heads.findLast(h=>h<y-4);if(n===undefined)return;chase(n);map.classList.add('fly');clearTimeout(fly);fly=setTimeout(()=>map.classList.remove('fly'),1100)};
- const gesture=(d,k=1)=>{const n=performance.now(),turn=d!==ld,fresh=turn||n-last>150;
-  if(turn||fresh&&!raf&&n-last>350)rush=fast=0;last=n;ld=d;if(fresh){rush=raf&&!turn?rush+1:1;burst=0;t0=n}burst+=k;
-  if(!fast&&(rush>2||burst>11&&(n-t0)/burst<55)){fast=1;acc=0;leap(d);return}
-  if(fast){acc+=k;if(fresh||acc>7){acc=0;leap(d)}return}
-  if(raf){if(d*(tw.b-tw.a)<0){next=0;step(d)}else if(fresh){next=d;tw.w=2.1}}else if(fresh||n-done>240)step(d)};
- // touch and trackpad scroll freely; when they stop with a picture half in, it finishes coming in
- let hold=0;for(const [e,v] of [['touchstart',1],['touchend',0],['touchcancel',0]])addEventListener(e,()=>{hold=v;if(v)halt()},{passive:true});
- addEventListener('scrollend',()=>{if(raf||!mo||hold||box.open)return;const y=scrollY;if(!S.some(s=>y>s.y+V*(s.k==='hero'?.2:0)&&y<s.y+(s.L-.2)*V))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
- const go=y=>{halt();y=lim(y);if(Math.abs(y-scrollY)<V*1.5){glide(y);return}B.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'})}};
- addEventListener('wheel',e=>{if(!mo||box.open||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  const w=e.wheelDeltaY,n=w?(w%120?0:-w/120):e.deltaMode===1?e.deltaY/3:0;if(!n){halt();return}
-  e.preventDefault();gesture(Math.sign(n),Math.abs(n))},{passive:false});
- addEventListener('keydown',e=>{if(!mo||small||box.open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  const c=e.key,sp=c===' '&&!/BUTTON|^A$/.test(e.target.tagName),d={ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1}[c]||(sp?(e.shiftKey?-1:1):0);
-  if(d){e.preventDefault();if(c[0]==='P')leap(d);else gesture(d)}else if(c==='Home'||c==='End'){e.preventDefault();go(c==='Home'?0:1e9)}});
- addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();go(el.id==='top'?0:yOf(el)+(el.matches('.sc')?V*(el.id==='crimson'?.64:0):0))});
- let ask=0;addEventListener('scroll',()=>{if(raf||ask)return;ask=requestAnimationFrame(()=>{ask=0;paint()})},{passive:true});
+ let fly=0;const leap=d=>{const on=raf&&tw.g,y=scrollY,q=on?(d*(tw.g.q-tw.q)>0?tw.g.q:tw.q):vq(raf&&d*(tw.b-y)>0?tw.b:y),g=d>0?bigs.find(b=>b.q>q+4):bigs.findLast(b=>b.q<q-4);if(!g)return;
+  next=0;nt=performance.now();map.classList.add('fly');clearTimeout(fly);fly=setTimeout(()=>map.classList.remove('fly'),850);
+  if(on){tw.g=g;return}
+  const in1=raf?tw.b:y,lock=S.some(s=>y>s.a&&y<s.b);
+  S.forEach(s=>{const u=U(s,y);if(u>=s.R0&&u<s.L+1){const v=cl(U(s,in1),s.R0,s.R.at(-1));s.hold=Math.min(u,s.L);s.to=s.R.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)}else{s.hold=u>-1&&u<s.R0?s.R0:s.M;s.to=s.M}});
+  H.classList.add('fly');cancelAnimationFrame(raf);tw={g,q:vq(y),v:lock?0:vel,s:.0112};lt=performance.now();raf=requestAnimationFrame(tick)};
+
+ // ---- what the hand is doing. A wheel that spins free, or a trackpad, keeps sending events long after the finger has left:
+ // only a new push counts as a gesture, never the slowing tail ----
+ const w={t:-1e9,d:0,s:0,g1:0,g2:0,arm:0,near:0,sm:0,v:0,lo:0,pk:0,up:0,px:0,sent:0,imp:[],c:[],o:[],a:[],big:0};
+ const sense=(d,px,notch,n)=>{const g=n-w.t,turn=d!==w.d,start=turn||g>420,ge=g/Math.max(1,px/100);let hit=false,steady=false;
+  if(start){w.s=n;w.c=[];w.o=[];w.g1=w.g2=0;w.sm=0;w.v=w.lo=w.pk=w.px=w.sent=w.big=0;w.up=1;w.a=[];if(turn)w.imp=[]}
+  w.t=n;w.d=d;if(!notch)w.sm=1;w.c.push([n,px]);while(w.c[0][0]<n-400)w.c.shift();
+  if(!w.sm){
+   if(start){if(turn&&g<260){w.arm=w.near=1}else{hit=true;w.arm=0}}
+   else{if(ge>130){w.arm=1;w.near=0}else if(w.arm&&ge<60&&++w.near>1){hit=true;w.arm=0}
+    // rolling on at an even pace goes on picture by picture; a wheel that is running down does not
+    const m=(ge+w.g1+w.g2)/3;if(w.g2>0){w.a.push([n,m]);while(w.a[0][0]<n-1500)w.a.shift();steady=!w.big&&n-w.s>300&&m<240&&m<=1.35*Math.min(...w.a.map(x=>x[1]))}w.g2=w.g1;w.g1=ge}
+  }else{const dt=cl(g,8,100);w.v+=(px/dt-w.v)*(1-Math.exp(-dt/45));w.px+=px;
+   if(w.up){w.pk=Math.max(w.pk,w.v);if(!w.sent&&w.px>=24){hit=true;w.sent=1}if(w.sent&&w.v<w.pk*.7){w.up=0;w.lo=w.v}}
+   else{w.lo=Math.min(w.lo,w.v);if(w.v>w.lo*1.6+.3){w.up=1;w.pk=w.v;hit=true}}
+   w.o.push([n,w.v]);while(w.o[0][0]<n-170)w.o.shift();steady=n-w.s>400&&n-w.o[0][0]>120&&w.v>.3&&w.v>=.88*w.o[0][1]}
+  if(hit)w.imp.push(n);w.imp=w.imp.filter(t=>n-t<1100);const sum=w.c.reduce((a,x)=>a+x[1],0)/100;if(sum>=8)w.big=1;
+  return{hit,steady,hard:w.imp.length>2||n-w.s>600&&(w.sm?steady&&w.v>1.8:sum>=8),keep:hit||(w.sm?steady&&w.v>1.5:sum>=7)}};
+ const input=(d,z)=>{const n=performance.now();
+  if(raf&&tw.g){const back=d*(tw.g.q-tw.q)<0;if(back?z.hit:z.keep&&n-nt>320&&Math.abs(tw.g.q-tw.q)<V*.4)leap(d);return}
+  if(z.hard){w.imp=[];leap(d);return}
+  if(raf){if(z.hit){if(d*(tw.b-tw.a)<0){next=0;step(d)}else if(z.tap||n-tw.t>120){next=d;tw.w=1.9}}return}
+  if(z.hit||z.steady&&n-done>170)step(d)};
+ addEventListener('wheel',e=>{if(box.open&&!e.ctrlKey){e.preventDefault();return}if(!mo||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;e.preventDefault();
+  // one notch is 100 px here, whatever the zoom of the browser or the brand of the mouse
+  const a=Math.abs(e.deltaY),b=Math.abs(e.wheelDeltaY||0),z1=b?b/a:0,unit=e.deltaMode===1?3:z1>1.1&&z1<1.3?ntc(a):0;
+  input(Math.sign(e.deltaY),sense(Math.sign(e.deltaY),unit?a/unit*100:e.deltaMode===2?a*V:a,!!unit,e.timeStamp||performance.now()))},{passive:false});
+ // the size of a notch depends on the zoom (100, 80, 66.7...): the first big, round step tells it
+ let nu=0;const ntc=a=>{if(nu&&Math.abs(a/nu-Math.round(a/nu))<.03)return nu;const c=[100,80,90.9,111.1,125,133.3,66.7,57.1,50,150,200,120].map(x=>[Math.abs(a/x-Math.round(a/x))/Math.max(1,a/x)+(a<x*.9?9:0),x]).sort((p,q)=>p[0]-q[0])[0];return c[0]<.012?nu=c[1]:0};
+ addEventListener('keydown',e=>{if(box.open&&/^(Arrow|Page|Home|End| $)/.test(e.key)&&!(e.key===' '&&e.target.matches('button'))){e.preventDefault();return}if(!mo||box.open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const c=e.key,sp=c===' '&&!/BUTTON|^A$/.test(e.target.tagName),d={ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1}[c]||(sp?(e.shiftKey?-1:1):0),n=performance.now();
+  if(d){e.preventDefault();if(c[0]==='P'){if(!(raf&&tw.g)||n-nt>240)leap(d);return}
+   if(!e.repeat){w.kd=n;w.imp=w.imp.filter(t=>n-t<1100);w.imp.push(n)}input(d,{tap:!e.repeat,hit:!e.repeat,steady:true,hard:w.imp.length>2||e.repeat&&n-w.kd>900,keep:true})}
+  else if(c==='Home'||c==='End'){e.preventDefault();go(c==='Home'?0:1e9)}});
+
+ // ---- the finger: the page follows it as far as the next picture and no further; letting go finishes the move.
+ // Quick swipes in a row go from section to section, like the wheel ----
+ let T=null,tr=0;
+ const put=()=>{tr=0;if(T&&T.on&&!T.m){at0(T.y);paint()}};
+ addEventListener('touchstart',e=>{if(!mo||box.open)return;if(e.touches.length>1){up(0);return}const p=e.touches[0];T={x:p.clientX,y0:p.clientY,z0:p.clientY,b:scrollY,m:raf,l:[],dy:0,on:0}},{passive:true});
+ addEventListener('touchmove',e=>{if(!T)return;const p=e.touches[0],dx=p.clientX-T.x,dy=T.z0-p.clientY;
+  if(!T.on){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)>Math.abs(dy)){T=null;return}T.on=1;T.y0=p.clientY}
+  if(e.cancelable)e.preventDefault();T.dy=dy;T.l.push([e.timeStamp,dy]);while(T.l[0][0]<e.timeStamp-90)T.l.shift();
+  if(T.m){if(raf)return;T.m=0;T.b=scrollY;T.y0=p.clientY}
+  T.lo??=(rest.findLast(r=>r.y<T.b-4)||rest[0]).y;T.hi??=(rest.find(r=>r.y>T.b+4)||rest.at(-1)).y;T.y=cl(T.b+T.y0-p.clientY,T.lo,T.hi);if(!tr)tr=requestAnimationFrame(put)},{passive:false});
+ const up=(ok,at)=>{const g=T;T=null;if(!g||!g.on)return;const n=performance.now(),a=g.l[0],z=g.l.at(-1),v=z[0]>a[0]&&at-z[0]<70?(z[1]-a[1])/(z[0]-a[0]):0,d=Math.sign(g.dy),
+   yes=ok&&(Math.abs(g.dy)>V*.12||Math.abs(v)>.3&&Math.abs(g.dy)>20)&&v*d>-.12;
+  if(yes){w.imp=w.imp.filter(t=>n-t<1400);if(w.d!==d)w.imp=[];w.d=d;w.imp.push(n)}const hard=yes&&w.imp.length>2;
+  if(raf||hard){if(yes)input(d,{hit:true,keep:true,hard});return}
+  const q=g.m?null:yes?(d>0?rest.find(r=>r.y>g.b+4):rest.findLast(r=>r.y<g.b-4)):{y:g.b};if(g.m){if(yes)step(d);return}if(!q)return;
+  const left=q.y-scrollY;if(d>0&&yes&&q.ms&&left>V*.2)glide(q.y,Math.max(500,q.ms*left/(q.y-g.b)));else glide(q.y,0,v)};
+ addEventListener('touchend',e=>{if(!e.touches.length)up(1,e.timeStamp)},{passive:true});addEventListener('touchcancel',()=>up(0),{passive:true});
+
+ // dragging the scrollbar with the mouse: when it stops with a picture half in, it finishes coming in
+ addEventListener('scrollend',()=>{if(raf||T||!mo||box.open)return;const y=scrollY;if(!S.some(s=>{const u=U(s,y);return u>(s.k==='hero'?.2:0)&&u<s.L-.2}))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
+ // links: a short way is walked; a long one fades out and in, and the scene builds itself once you are there
+ const go=(y,s)=>{cancelAnimationFrame(raf);const f=raf&&tw.g;raf=0;next=0;vel=0;const e=s?Y(s,s.M):0;y=lim(y);if(!f&&Math.abs(y-scrollY)<V*1.3){glide(y);return}
+  H.classList.add('fly');B.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);free();paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
+   if(s&&e>y+4)setTimeout(()=>{if(!raf&&Math.abs(scrollY-y)<3)glide(e,1100+s.A*700)},480)}};
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();const s=S.find(s=>s.el===el);go(el.id==='top'?0:s?Y(s,s.R0):yOf(el),s)});
+ let ask=0;addEventListener('scroll',()=>{if(raf||ask||T?.on)return;ask=requestAnimationFrame(()=>{ask=0;paint()})},{passive:true});
 
  // ---- load the next scenes before you reach them; clips run only while you see them ----
  const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);$$('img',e.target).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});if(mo)S.find(s=>s.el===e.target)?.reel?.load()}),{rootMargin:'250% 0px'});
  $$('section').forEach(s=>near.observe(s));
- const vs=$$('video'),run=v=>{if(mo&&v.vis){if(!v.src)v.src=small&&v.dataset.s||v.dataset.v;v.play().catch(()=>{})}else v.pause()};
+ const vs=$$('video'),run=v=>{if(mo&&v.vis&&!(warm&&warm.el.contains(v))){if(!v.src)v.src=small&&v.dataset.s||v.dataset.v;v.play().catch(()=>{})}else v.pause()};
  const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.vis=e.isIntersecting;run(e.target)}),{rootMargin:'12% 0px'});vs.forEach(v=>seen.observe(v));
 
  const wipeOff=()=>{[...S.flatMap(s=>[s.hd,s.sub,s.card,s.cap,s.inn,s.od,s.edge,s.open,s.main,...s.ph,...(s.k==='toon'||s.k==='cmp'?[]:s.it)]),...hills.map(h=>h.el),...ups.map(u=>(u.t=-1,u.el)),...ws.map(w=>(w.o=0,w)),big].forEach(e=>{if(e)for(const p of ['transform','opacity','visibility','clip-path','z-index','border-radius','--l','pointer-events'])e.style.removeProperty(p)});$$('.toon>img').forEach((g,i)=>g.style.clipPath=cut(i,0));S.forEach(s=>{if(s.ph.length||s.k==='flow')say(s,s.c0);if(s.cmp)s.cmp.intro(50)});S[0].txt='';say(S[0],S[0].it[0].dataset.c);$$('.rng input').forEach(r=>r.value=100)};
- const set=()=>{const a=S.filter(s=>s.y<=scrollY+innerHeight/2).pop();H.classList.toggle('mo',mo);stop.textContent=mo?'Pause motion':'Play motion';stop.classList.toggle('off',!mo);
+ const set=()=>{free();const a=S.filter(s=>s.y<=scrollY+innerHeight/2).pop();H.classList.toggle('mo',mo);stop.textContent=mo?'Pause motion':'Play motion';stop.classList.toggle('off',!mo);
   if(!mo)wipeOff();measure();vs.forEach(run);if(a&&scrollY>9)at0(yOf(a.el)+0);paint()};
  stop.onclick=()=>{mo=!mo;mem(mo?'1':'0');halt();set()};
- set();ahead();const re=()=>{measure();paint();S.forEach(s=>s.ready=0);ahead()};addEventListener('resize',re);addEventListener('load',re);document.fonts.ready.then(re);
+ set();ahead();
+ // a new window size keeps you on the same picture
+ let size='';const re=()=>{const z=innerWidth+'x'+V;if(raf&&tw.g)land();const s=mo&&S.findLast(s=>scrollY>=s.y-1),u=s&&U(s,scrollY);measure();if(size&&size!==innerWidth+'x'+V&&s&&u<=s.L){cancelAnimationFrame(raf);raf=0;next=0;const n=s.R.reduce((a,b)=>Math.abs(b-u)<Math.abs(a-u)?b:a);at0(u<s.R0*.5?s.y:Y(s,n))}size=innerWidth+'x'+V;paint();S.forEach(s=>s.ready=0);ahead()};size=innerWidth+'x'+V;addEventListener('resize',re);addEventListener('load',re);document.fonts.ready.then(re);
 }
 </script></body></html>
