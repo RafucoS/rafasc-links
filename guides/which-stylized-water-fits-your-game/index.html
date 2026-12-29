@@ -31,7 +31,10 @@ a{color:inherit}img,video{display:block;max-width:100%}:focus-visible{outline:3p
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px);padding-right:clamp(20px,3vw,48px);border-radius:28px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .media{position:relative;aspect-ratio:32/15;border-radius:18px;overflow:hidden;background:var(--ink)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.media video{opacity:0;transition:opacity .5s}.media.playing video{opacity:1}
-.pause{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px var(--text);cursor:pointer}
+.hit{position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hit::after{content:"View on Fab \2197";position:absolute;left:10px;bottom:10px;min-height:40px;padding:9px 14px;border-radius:999px;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px/22px var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
+@media (hover:hover){.media:hover .hit::after{opacity:1}}
+.pause{position:absolute;z-index:3;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(7,16,38,.78);color:var(--cream);font:600 14px var(--text);cursor:pointer}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.025em;margin-bottom:18px}
 .short{color:var(--muted);margin:14px 0}.meta{margin-top:14px;font-size:14px;color:var(--muted)}
@@ -89,7 +92,7 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border
 <h1>Which stylized water fits your game?</h1>
 <p class="ans">Stylized Water Material has 6 ready-made presets: Ocean, Tropical, Pond, Swamp, River and Dirty. Pick by where the water is: Ocean for seas and large lakes, Tropical for beaches and lagoons, Pond for ponds and small pools, Swamp for swamps and still water, River for rivers and Dirty for canals, puddles and mud. Each is a Material Instance you can tweak.</p>
 <p class="by">By <a href="../../#about">RafaSC</a>, 3D and technical artist · Updated <time datetime="2026-11-30">November 30, 2026</time> · 3 min read</p>
-<div class="media" id="m" data-base="../../v2/media/" data-clip="water2" data-m="1"><img src="../../v2/media/water2.webp" srcset="../../v2/media/water2_m.webp 960w, ../../v2/media/water2.webp 1600w" sizes="(max-width:860px) 92vw, 760px" alt="Stylized Water material for Unreal Engine 5: the same island with different water presets" width="1600" height="750" fetchpriority="high"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="pause" id="pz" type="button" hidden>Pause video</button></div>
+<div class="media" id="m" data-base="../../v2/media/" data-clip="water2" data-m="1"><img src="../../v2/media/water2.webp" srcset="../../v2/media/water2_m.webp 960w, ../../v2/media/water2.webp 1600w" sizes="(max-width:860px) 92vw, 760px" alt="Stylized Water material for Unreal Engine 5: the same island with different water presets" width="1600" height="750" fetchpriority="high"><video muted playsinline loop preload="none" aria-hidden="true"></video><a class="hit" href="../../go/web-imagen/stylized_water/" tabindex="-1" aria-hidden="true"></a><button class="pause" id="pz" type="button" hidden>Pause video</button></div>
 <div class="ctas"><a class="btn btn-lime" href="../../go/web-elige/stylized_water/">Get it on Fab</a><span>Stylized Water Material · $29.99</span></div>
 <h2 id="pick-by-where-the-water-is">Pick by where the water is</h2>
 <div class="tw"><table><thead><tr><th>Use it for</th><th>Preset</th><th>Look</th></tr></thead><tbody><tr><td>Seas, large lakes</td><td><strong>Ocean</strong></td><td>Open sea, depth bands, whitecaps, sparkles</td></tr><tr><td>Beaches, lagoons</td><td><strong>Tropical</strong></td><td>Turquoise shallows, coloured seabed patches</td></tr><tr><td>Ponds, small pools</td><td><strong>Pond</strong></td><td>Calm, clear, lily pads</td></tr><tr><td>Swamps, still water</td><td><strong>Swamp</strong></td><td>Green, floating duckweed</td></tr><tr><td>Rivers</td><td><strong>River</strong></td><td>Flowing water with streaks</td></tr><tr><td>Canals, puddles, mud</td><td><strong>Dirty</strong></td><td>Murky, brownish</td></tr></tbody></table></div>
@@ -136,10 +139,11 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width: 860px)').matches;
 const c=navigator.connection||{},ahorro=c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'');
 const base=m.dataset.base+m.dataset.clip+(small&&m.dataset.m?'_m':'');const src=base+'.mp4';
-if(reduce||ahorro){v.controls=true;v.src=src;v.poster=base+'.webp';m.classList.add('playing');return;}
-let manual=false;b.hidden=false;
-b.addEventListener('click',()=>{manual=true;if(v.paused){v.play();b.textContent='Pause video';}else{v.pause();b.textContent='Play video';}});
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.src)v.src=src;if(!manual)v.play().then(()=>m.classList.add('playing')).catch(()=>{});}else v.pause();}),{threshold:.4}).observe(m);})();
+let manual=reduce||ahorro;b.hidden=false;b.textContent=manual?'Play video':'Pause video';
+v.addEventListener('play',()=>{b.textContent='Pause video'});v.addEventListener('pause',()=>{b.textContent='Play video'});
+const pon=()=>{if(!v.src)v.src=src;v.play().then(()=>m.classList.add('playing')).catch(()=>{});};
+b.addEventListener('click',()=>{manual=true;v.paused?pon():v.pause();});
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)v.pause();else if(!manual)pon();}),{threshold:.4}).observe(m);})();
 </script><script>
 document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');
 f.className='yt';f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
