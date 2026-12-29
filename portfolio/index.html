@@ -71,7 +71,7 @@ html:not(.mo) :is(.deck,.flow,.wipe,.rail)>*{aspect-ratio:16/9;border-radius:10p
 .mo :is(.deck,.flow)>*,.mo .rail>.z{height:100%;box-shadow:0 24px 60px -18px #0009}
 .mo :is(.card,.hd,.deck>*,.flow>*,.rail>*,.wipe>img){will-change:transform}
 .mo .seq>img{visibility:hidden}.mo .seq.end>img{visibility:visible;z-index:1}
-dialog{touch-action:pinch-zoom}
+#box{touch-action:pinch-zoom}
 /* the finger is read by the page itself, so nothing else moves it at the same time */
 .mo{touch-action:pan-x pinch-zoom;overscroll-behavior-y:none}
 .mo .od{display:block;height:1.14em;line-height:1.14;overflow:hidden}.od b{display:block;height:1.14em;font-weight:inherit;white-space:nowrap}
@@ -102,23 +102,45 @@ blockquote{margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:550;font-st
 #contact .mail{font-size:clamp(17px,3.1vw,46px);font-weight:650;overflow-wrap:anywhere}
 #contact ul{display:flex;flex-wrap:wrap;gap:6px 30px}#contact li a{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
 
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0504f7;color:#fff}
-dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-dialog img{object-fit:contain;padding:14px 14px 0}
-dialog div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px 14px}
-dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;border-radius:4px;font-weight:600}dialog span{display:flex;gap:8px;flex:none}
+#box{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0504f7;color:#fff}
+#box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#box img{object-fit:contain;padding:14px 14px 0}
+#box div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px 14px}
+#box button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;border-radius:4px;font-weight:600}#box span{display:flex;gap:8px;flex:none}
+
+/* index for the thumb: a button that says where you are, and a panel to go anywhere */
+#here,#nav .x{display:none;min-height:48px;align-items:center;gap:12px;padding:0 20px 0 17px;border:0;border-radius:24px;font-weight:650;font-size:16px;white-space:nowrap}
+#here{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--mi,#ffe8cc);color:var(--mb,#2b0f0c);box-shadow:0 6px 20px #0006;transform:translate(-50%,90px);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility .35s}
+#here.on{transform:translate(-50%,0);visibility:visible}#here:active{transform:translate(-50%,0) scale(.96)}
+#here i{width:20px;height:14px;background:linear-gradient(currentColor,currentColor) 0 0/12px 2.5px,linear-gradient(currentColor,currentColor) 0 50%/20px 2.5px,linear-gradient(currentColor,currentColor) 0 100%/12px 2.5px;background-repeat:no-repeat}
+#nav{width:100%;max-width:none;height:fit-content;max-height:100dvh;margin:auto 0 0;padding:0;border:0;background:none;color:#ffe8cc;overflow:hidden;overscroll-behavior:contain;touch-action:none}
+#nav.long{overflow-y:auto;touch-action:pan-y}
+#nav::backdrop{background:#140604b8}
+#nav>div{display:grid;gap:14px;max-width:620px;margin:0 auto;padding:18px 16px calc(14px + env(safe-area-inset-bottom));background:#3b1813;border-radius:22px 22px 0 0;user-select:none;-webkit-user-select:none}
+#nav a{text-decoration:none;font-weight:600;line-height:1.25}
+#nav .w{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;font-size:16px}#nav .w a{display:grid;gap:6px;align-content:start}
+#nav img{aspect-ratio:16/8;height:auto;border-radius:8px}#nav a:active{opacity:.7}
+#nav .w [aria-current]{color:#ffb545}#nav .w [aria-current] img{outline:3px solid #ffb545;outline-offset:-3px}
+#nav .o{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#nav .o a{display:grid;place-items:center;min-height:54px;border-radius:8px;background:#ffe8cc1f}#nav .o [aria-current]{background:#ffb545;color:#2b0f0c}
+#nav .x{display:inline-flex;justify-self:center;padding:0 24px;background:#ffe8cc;color:#2b0f0c}
+.mo #nav{transition:display .26s allow-discrete,overlay .26s allow-discrete}.mo #nav>div{translate:0 100%;transition:translate .26s cubic-bezier(.3,.7,.3,1)}.mo #nav[open]>div{translate:0 0}
+.mo #nav::backdrop{opacity:0;transition:opacity .26s,display .26s allow-discrete,overlay .26s allow-discrete}.mo #nav[open]::backdrop{opacity:1}
+@starting-style{.mo #nav[open]>div{translate:0 100%}.mo #nav[open]::backdrop{opacity:0}}
+html:not(.mo):has(#nav[open]){overflow:hidden}
+@media(max-width:860px),(pointer:coarse){#map{display:none}#here{display:inline-flex}}
+@media(max-height:520px){#nav .w{grid-template-columns:repeat(6,1fr);font-size:14px}#nav>div{max-width:none;gap:10px;padding-top:12px}#here{left:auto;right:12px;padding:0 14px;transform:translateY(90px)}#here span{display:none}#here.on{transform:none}#here:active{transform:scale(.96)}}
 
 @media(max-width:860px){
- #map{display:none}
  .top{padding-right:56px}#stop{right:10px;width:44px;padding:0;gap:0;justify-content:center;font-size:0}
  .intro,.cols{grid-template-columns:minmax(0,1fr)}
  .idx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none}.idx a{flex:0 0 44%;scroll-snap-align:start}
  .job{grid-template-columns:minmax(0,1fr)}
- .card{--cw:calc(100vw - 28px)}.in{padding-inline:14px}
+ .card{--cw:min(100vw - 28px,(100svh - 80px - 21svh - var(--x,0px))*var(--r,1.7778))}.in{padding-inline:14px}
  .cap{min-height:2.8em}
  .tag{font-size:14px;padding:3px 8px;bottom:9px}.cmp .bar::before{width:42px;height:42px;margin:-21px}
  .open::before{background:linear-gradient(0deg,#2b0f0c 8%,#2b0f0cd9 46%,#2b0f0c00 80%),linear-gradient(0deg,#0000 82%,#1a0806a6)}
 }
+@media(max-width:860px) and (max-height:520px){.in{gap:8px}.cap{min-height:1.4em}}
 .mo h1{animation:w 1.5s cubic-bezier(.16,.8,.24,1) both}@keyframes w{from{font-stretch:75%}}
 </style><link rel="canonical" href="https://rafasc.dev/portfolio/">
 <meta property="og:type" content="profile">
@@ -134,6 +156,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
 
 <button id="stop" type="button">Pause motion</button>
 <nav id="map" aria-label="Sections"></nav>
+<button id="here" type="button" aria-haspopup="dialog"><i></i><span></span></button>
 <main>
 <section class="sc" id="crimson" data-k="hero" data-a="2.05" data-b="0" style="--len:2.25;--bg:#2b0f0c;--ink:#ffe8cc"><div class="st"><header class="open" id="top">
  <div class="top"><nav aria-label="Page"><a href="#crimson">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav></div>
@@ -236,6 +259,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
 
 <dialog id="box" aria-label="Image viewer"><img alt=""><div><p></p><span><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></span></div></dialog>
 
+<dialog id="nav" aria-label="Go to a section"><div><nav class="w" aria-label="Work"></nav><nav class="o" aria-label="Page"></nav><button type="button" class="x">Close</button></div></dialog>
 <script>
 {
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -246,11 +270,18 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  const tc=matchMedia('(pointer:coarse)').matches;
  let mo=mem()?mem()==='1':location.hash==='#motion'||!matchMedia('(prefers-reduced-motion:reduce)').matches,V=0,W=0;
 
- $('#idx').innerHTML=[['crimson','iglesia1','Crimson Tale'],['castle','ruina1','Modular kits'],['house','casa1','Stylized worlds'],['cemetery','cem3','Light and mood'],['materials','agua1','Procedural materials'],['strongbox','caja_poster','Game-ready props']]
-  .map(([id,im,t])=>`<a href="#${id}"><span><img src="img/s_${im}.webp" alt=""></span>${t}</a>`).join('');
+ const wk=[['crimson','iglesia1','Crimson Tale'],['castle','ruina1','Modular kits'],['house','casa1','Stylized worlds'],['cemetery','cem3','Light and mood'],['materials','agua1','Procedural materials'],['strongbox','caja_poster','Game-ready props']];
+ $('#idx').innerHTML=wk.map(([id,im,t])=>`<a href="#${id}"><span><img src="img/s_${im}.webp" alt=""></span>${t}</a>`).join('');
 
  const map=$('#map'),mk=[['top','Start'],['crimson','Crimson Tale'],['castle','Modular kits'],['house','Stylized worlds'],['cemetery','Light and mood'],['materials','Procedural materials'],['strongbox','Game-ready props'],['cv','Experience'],['contact','Contact']];
- map.innerHTML=mk.map(([id,t])=>`<a href="#${id}"><b>${t}</b><i></i></a>`).join('');const ma=[...map.children],zones=$$('section,footer').map(el=>({el}));
+ map.innerHTML=mk.map(([id,t])=>`<a href="#${id}"><b>${t}</b><i></i></a>`).join('');const ma=[...map.children];
+ // ---- the index for the thumb ----
+ const here=$('#here'),nv=$('#nav');$('.w',nv).innerHTML=wk.map(([id,im,t])=>`<a href="#${id}"><img src="img/s_${im}.webp" alt="">${t}</a>`).join('');
+ $('.o',nv).innerHTML=mk.filter(([id])=>!wk.some(w=>w[0]===id)).map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');const na=$$('a',nv);
+ here.onclick=()=>{const id='#'+mk[Math.max(0,map.k)][0];na.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));nv.showModal();nv.classList.toggle('long',nv.firstChild.offsetHeight>innerHeight)};
+ nv.onclick=e=>{if(e.target===nv||e.target.closest('a,button'))nv.close()};
+ let ny=0;nv.addEventListener('touchstart',e=>{ny=e.touches[0].clientY},{passive:true});nv.addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-ny>46&&!nv.classList.contains('long'))nv.close()},{passive:true});
+ const over=()=>box.open||nv.open,zones=$$('section,footer').map(el=>({el}));
 
  // ---- picture viewer ----
  const zs=$$('.z');let at=0;
@@ -335,9 +366,9 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
   rest=[[0],...S.flatMap(s=>s.R.map(u=>[Y(s,u),s.k==='seq'&&u===s.A?1100+s.A*900:s.k==='glow'&&u===s.A?1200:0])),[yOf($('#materials'))],...(ch>V*.06?[...Array(cn+1)].map((_,k)=>[cy+ch*k/cn]):[[cy+ch/2]]),[m]].map(([y,ms])=>({y:Math.min(m,Math.round(y)),ms})).sort((a,b)=>a.y-b.y).filter((q,i,a)=>!i||q.y-a[i-1].y>9);
   bigs=[{q:0},...S.map(s=>({s,q:vq(s.a)})),...[yOf($('#materials')),ch>V*.06?cy:cy+ch/2,m].map(y=>({q:vq(Math.min(m,Math.round(y)))}))].sort((a,b)=>a.q-b.q);
   zones.forEach(z=>z.y=yOf(z.el));my=mk.map(([id])=>id==='top'?0:yOf($('#'+id))+(id==='crimson'?V*.4:0))};
- const mark=()=>{const y=scrollY+V*.5,k=scrollY<V*.4?0:my.findLastIndex(v=>v<=y);map.classList.toggle('on',scrollY>V*.3);
-  if(map.k!==k){map.k=k;ma.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
-  const z=zones.findLast(z=>z.y<=y)||zones[0];if(map.z!==z){map.z=z;map.style.setProperty('--mi',z.el.style.getPropertyValue('--ink'));map.style.setProperty('--mb',z.el.style.getPropertyValue('--bg'))}};
+ const mark=()=>{const y=scrollY+V*.5,k=scrollY<V*.4?0:my.findLastIndex(v=>v<=y);map.classList.toggle('on',scrollY>V*.3);here.classList.toggle('on',scrollY>V*.3);
+  if(map.k!==k){map.k=k;here.lastChild.textContent=mk[k][1];here.setAttribute('aria-label',mk[k][1]+'. Go to another section');ma.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+  const z=zones.findLast(z=>z.y<=y)||zones[0];if(map.z!==z){map.z=z;for(const e of [map,here]){e.style.setProperty('--mi',z.el.style.getPropertyValue('--ink'));e.style.setProperty('--mb',z.el.style.getPropertyValue('--bg'))}}};
  const paint=()=>{mark();if(!mo)return;const y=scrollY;
   S.forEach(s=>{const u=U(s,y),live=u>-1.05&&u<s.L+1.05;if(live)F[s.k](s,u,s.hold===undefined?u:s.hold);else if(s.live&&s.reel)s.reel.rest();s.live=live});
   hills.forEach(h=>{const u=(y-h.y)/V;if(u>-1.1&&u<.1)tf(h.el,`scaleY(${1-es(u,-1,-.12)})`)});
@@ -347,7 +378,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
 
  // while the page rests, scenes you have not seen are drawn once, invisibly, so the browser has their pictures and effects ready
  // and nothing stutters the first time you pass. A computer prepares all of them; a phone only the next one
- const nap=ms=>new Promise(r=>setTimeout(r,ms)),two=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),busy=()=>raf||T||!mo||document.hidden||box.open;
+ const nap=ms=>new Promise(r=>setTimeout(r,ms)),two=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),busy=()=>raf||T||!mo||document.hidden||over();
  let calm=0,warm=null,job=0;const draw1=async s=>{if(s.ready||warm)return;warm=s;const pics=$$('img',s.el);pics.forEach(i=>i.loading='eager');await Promise.race([Promise.all(pics.map(i=>i.decode().catch(()=>{}))),nap(4000)]);
   if(busy()){warm=null;return}
   const y=scrollY,u=U(s,y),st=$('.st',s.el);
@@ -402,13 +433,13 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
   if(z.hard){w.imp=[];leap(d);return}
   if(raf){if(z.hit){if(d*(tw.b-tw.a)<0){next=0;step(d)}else if(z.tap||n-tw.t>120){next=d;tw.w=1.9}}return}
   if(z.hit||z.steady&&n-done>170)step(d)};
- addEventListener('wheel',e=>{if(box.open&&!e.ctrlKey){e.preventDefault();return}if(!mo||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;e.preventDefault();
+ addEventListener('wheel',e=>{if(over()&&!e.ctrlKey){e.preventDefault();return}if(!mo||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;e.preventDefault();
   // one notch is 100 px here, whatever the zoom of the browser or the brand of the mouse
   const a=Math.abs(e.deltaY),b=Math.abs(e.wheelDeltaY||0),z1=b?b/a:0,unit=e.deltaMode===1?3:z1>1.1&&z1<1.3?ntc(a):0;
   input(Math.sign(e.deltaY),sense(Math.sign(e.deltaY),unit?a/unit*100:e.deltaMode===2?a*V:a,!!unit,e.timeStamp||performance.now()))},{passive:false});
  // the size of a notch depends on the zoom (100, 80, 66.7...): the first big, round step tells it
  let nu=0;const ntc=a=>{if(nu&&Math.abs(a/nu-Math.round(a/nu))<.03)return nu;const c=[100,80,90.9,111.1,125,133.3,66.7,57.1,50,150,200,120].map(x=>[Math.abs(a/x-Math.round(a/x))/Math.max(1,a/x)+(a<x*.9?9:0),x]).sort((p,q)=>p[0]-q[0])[0];return c[0]<.012?nu=c[1]:0};
- addEventListener('keydown',e=>{if(box.open&&/^(Arrow|Page|Home|End| $)/.test(e.key)&&!(e.key===' '&&e.target.matches('button'))){e.preventDefault();return}if(!mo||box.open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ addEventListener('keydown',e=>{if(over()&&/^(Arrow|Page|Home|End| $)/.test(e.key)&&!(e.key===' '&&e.target.matches('button'))){e.preventDefault();return}if(!mo||over()||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
   const c=e.key,sp=c===' '&&!/BUTTON|^A$/.test(e.target.tagName),d={ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1}[c]||(sp?(e.shiftKey?-1:1):0),n=performance.now();
   if(d){e.preventDefault();if(c[0]==='P'){if(!(raf&&tw.g)||n-nt>240)leap(d);return}
    if(!e.repeat){w.kd=n;w.imp=w.imp.filter(t=>n-t<1100);w.imp.push(n)}input(d,{tap:!e.repeat,hit:!e.repeat,steady:true,hard:w.imp.length>2||e.repeat&&n-w.kd>900,keep:true})}
@@ -418,7 +449,7 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  // Quick swipes in a row go from section to section, like the wheel ----
  let T=null,tr=0;
  const put=()=>{tr=0;if(T&&T.on&&!T.m){at0(T.y);paint()}};
- addEventListener('touchstart',e=>{if(!mo||box.open)return;if(e.touches.length>1){up(0);return}const p=e.touches[0];T={x:p.clientX,y0:p.clientY,z0:p.clientY,b:scrollY,m:raf,l:[],dy:0,on:0}},{passive:true});
+ addEventListener('touchstart',e=>{if(!mo||over())return;if(e.touches.length>1){up(0);return}const p=e.touches[0];T={x:p.clientX,y0:p.clientY,z0:p.clientY,b:scrollY,m:raf,l:[],dy:0,on:0}},{passive:true});
  addEventListener('touchmove',e=>{if(!T)return;const p=e.touches[0],dx=p.clientX-T.x,dy=T.z0-p.clientY;
   if(!T.on){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)>Math.abs(dy)){T=null;return}T.on=1;T.y0=p.clientY}
   if(e.cancelable)e.preventDefault();T.dy=dy;T.l.push([e.timeStamp,dy]);while(T.l[0][0]<e.timeStamp-90)T.l.shift();
@@ -433,12 +464,12 @@ dialog button{min-height:44px;padding:0 18px;background:#ffffff1c;border:0;borde
  addEventListener('touchend',e=>{if(!e.touches.length)up(1,e.timeStamp)},{passive:true});addEventListener('touchcancel',()=>up(0),{passive:true});
 
  // dragging the scrollbar with the mouse: when it stops with a picture half in, it finishes coming in
- addEventListener('scrollend',()=>{if(raf||T||!mo||box.open)return;const y=scrollY;if(!S.some(s=>{const u=U(s,y);return u>(s.k==='hero'?.2:0)&&u<s.L-.2}))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
+ addEventListener('scrollend',()=>{if(raf||T||!mo||over())return;const y=scrollY;if(!S.some(s=>{const u=U(s,y);return u>(s.k==='hero'?.2:0)&&u<s.L-.2}))return;const n=rest.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);if(Math.abs(n.y-y)>4)glide(n.y,520)});
  // links: a short way is walked; a long one fades out and in, and the scene builds itself once you are there
  const go=(y,s)=>{cancelAnimationFrame(raf);const f=raf&&tw.g;raf=0;next=0;vel=0;const e=s?Y(s,s.M):0;y=lim(y);if(!f&&Math.abs(y-scrollY)<V*1.3){glide(y);return}
   H.classList.add('fly');B.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards',easing:'ease-in'}).onfinish=()=>{at0(y);free();paint();B.getAnimations().forEach(a=>a.cancel());B.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
    if(s&&e>y+4)setTimeout(()=>{if(!raf&&Math.abs(scrollY-y)<3)glide(e,1100+s.A*700)},480)}};
- addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el||!mo)return;e.preventDefault();const s=S.find(s=>s.el===el);go(el.id==='top'?0:s?Y(s,s.R0):yOf(el),s)});
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),el=a&&document.getElementById(a.getAttribute('href').slice(1));if(!el)return;if(!mo){if(el.id==='crimson'){e.preventDefault();at0(yOf($('.in',el)))}return}e.preventDefault();const s=S.find(s=>s.el===el);go(el.id==='top'?0:s?Y(s,s.R0):yOf(el),s)});
  let ask=0;addEventListener('scroll',()=>{if(raf||ask||T?.on)return;ask=requestAnimationFrame(()=>{ask=0;paint()})},{passive:true});
 
  // ---- load the next scenes before you reach them; clips run only while you see them ----
